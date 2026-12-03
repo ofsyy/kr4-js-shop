@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Корзина — ShopProject</title>
+  <meta name="description" content="Корзина в ShopProject.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap и иконки Bootstrap Icons через CDN -->
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Свои стили подключаем после Bootstrap -->
+  <meta name="theme-color" content="#101112">
+  <link href="css/custom.css?v=gold-1" rel="stylesheet">
+<script src="js/theme.js"></script>
+  <link href="css/edition.css" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
+
+  <!-- Шапка: компонент navbar, закреплён сверху -->
+  <nav class="navbar navbar-expand-lg sticky-top header">
+    <div class="container">
+      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> ShopProject</a>
+      <button type="button" class="theme-button" aria-label="Светлая тема" aria-pressed="false">☀</button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <a class="header__phone d-none d-xl-inline me-3" href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <!-- Корзина: число товаров обновляет main.js -->
+        <a class="btn btn--gold rounded-pill px-4" href="cart.html">
+          <i class="bi bi-bag"></i> Корзина <span class="badge rounded-pill ms-1 header__cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="content" class="section">
+    <div class="container">
+      <!-- Хлебные крошки -->
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Корзина</li>
+        </ol>
+      </nav>
+      <h1 class="section__title">Корзина</h1>
+
+      <div class="row g-4">
+        <div class="col-12 col-lg-8">
+          <!-- Товары в корзине: список рисует main.js из localStorage -->
+          <div class="box h-auto mb-4">
+            <h2 class="h5 mb-3">Товары</h2>
+            <div id="cart-list"></div>
+            <div class="text-center py-4 d-none" id="cart-empty">
+              <i class="bi bi-bag fs-1"></i>
+              <p class="mt-2">Корзина пуста</p>
+              <a class="btn btn--gold rounded-pill" href="catalog.html">Перейти в каталог</a>
+            </div>
+          </div>
+
+        </div>
+        <!-- Итог заказа -->
+        <div class="col-12 col-lg-4">
+          <div class="box h-auto sticky-lg-top summary">
+            <h2 class="h5 mb-3">Ваш заказ</h2>
+            <div class="summary__row"><span>Товары</span><span id="summary-items">0 ₽</span></div>
+            <label class="form-label" for="delivery">Способ доставки</label><select id="delivery" class="form-select"><option value="courier" data-price="500">Курьер</option><option value="pickup" data-price="0">Самовывоз</option><option value="post" data-price="350">Почта</option></select><div class="summary__row"><span>Доставка</span><span id="summary-delivery">0 ₽</span></div>
+            <progress class="shipping-progress" max="10000" value="0" aria-label="До бесплатной доставки"></progress><p class="trust mb-0" id="shipping-hint" aria-live="polite"></p>
+            <div class="summary__total"><span>Итого</span><span class="summary__price" id="summary-total">0 ₽</span></div>
+            <a href="order.html" class="btn btn--gold btn-lg rounded-pill w-100 mt-4">Перейти к оформлению</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> ShopProject</a>
+          <p class="text-body-secondary mt-3">Магазин техники для игр, стримов и работы.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="footer__title">Покупателям</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a class="footer__link" href="catalog.html">Каталог</a></li>
+            <li class="mb-2"><a class="footer__link" href="cart.html">Корзина</a></li>
+            <li class="mb-2"><a class="footer__link" href="index.html#faq">Доставка и возврат</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2 text-body-secondary"><i class="bi bi-geo-alt"></i> Москва, ул. Магазинная, 1</li>
+            <li class="mb-2"><a class="footer__link" href="tel:+74951234567"><i class="bi bi-telephone"></i> +7 (495) 123-45-67</a></li>
+            <li class="mb-2 text-body-secondary"><i class="bi bi-clock"></i> Ежедневно 10:00–21:00</li>
+            <li class="mb-2"><a class="footer__link" href="mailto:info@shopproject.ru"><i class="bi bi-envelope"></i> info@shopproject.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="text-body-secondary small mb-0">© 2026 ShopProject. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Уведомление о добавлении в корзину (компонент toast) -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка «Наверх» -->
+  <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/cart.js"></script>
+  <script defer src="js/modal.js"></script>
+  <script defer src="js/validation.js"></script>
+  <script defer src="js/catalog.js"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
