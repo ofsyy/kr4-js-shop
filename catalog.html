@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Каталог — ShopProject</title>
+  <meta name="description" content="Каталог техники ShopProject: аудио, периферия и видео. Поиск, фильтр и сортировка по цене.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap и иконки Bootstrap Icons через CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Свои стили подключаем после Bootstrap -->
+  <meta name="theme-color" content="#101112">
+  <link href="css/custom.css?v=gold-1" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Шапка: компонент navbar, закреплён сверху -->
+  <nav class="navbar navbar-expand-lg sticky-top header">
+    <div class="container">
+      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> ShopProject</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="catalog.html">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <a class="header__phone d-none d-xl-inline me-3" href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <!-- Корзина: число товаров обновляет main.js -->
+        <a class="btn btn--gold rounded-pill px-4" href="order.html">
+          <i class="bi bi-bag"></i> Корзина <span class="badge rounded-pill ms-1 header__cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="section">
+    <div class="container">
+      <!-- Хлебные крошки -->
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Каталог</li>
+        </ol>
+      </nav>
+      <h1 class="section__title">Каталог товаров</h1>
+
+      <!-- Компонент alert -->
+      <div class="alert alert-info alert-dismissible fade show" role="alert">
+        <i class="bi bi-truck"></i> Бесплатная доставка при заказе от 10 000 ₽.
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Закрыть"></button>
+      </div>
+
+      <div class="row g-4">
+        <!-- Фильтр: sticky-lg-top приклеивает панель на широких экранах -->
+        <div class="col-12 col-lg-4 col-xl-3">
+          <form class="box h-auto filter sticky-lg-top" id="filter">
+            <h2 class="h5 mb-3">Фильтр</h2>
+            <label for="search" class="form-label">Поиск</label>
+            <div class="input-group mb-3">
+              <span class="input-group-text"><i class="bi bi-search"></i></span>
+              <input type="search" class="form-control" id="search" name="search" placeholder="Название">
+            </div>
+            <p class="form-label">Категория</p>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="category" id="cat-all" value="all" checked>
+              <label class="form-check-label" for="cat-all">Все товары</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="category" id="cat-audio" value="audio">
+              <label class="form-check-label" for="cat-audio">Аудио</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="category" id="cat-periphery" value="periphery">
+              <label class="form-check-label" for="cat-periphery">Периферия</label>
+            </div>
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="radio" name="category" id="cat-video" value="video">
+              <label class="form-check-label" for="cat-video">Видео</label>
+            </div>
+            <label for="price" class="form-label">Цена до: <strong id="price-value"></strong></label>
+            <input type="range" class="form-range mb-3" id="price" name="price" min="5000" max="55000" step="1000" value="55000">
+            <label for="sort" class="form-label">Сортировка</label>
+            <select class="form-select mb-3" id="sort" name="sort">
+              <option value="popular">Сначала популярные</option>
+              <option value="cheap">Сначала дешевле</option>
+              <option value="expensive">Сначала дороже</option>
+            </select>
+            <button type="reset" class="btn btn--outline btn-sm rounded-pill w-100">Сбросить</button>
+          </form>
+        </div>
+
+        <!-- Товары -->
+        <div class="col-12 col-lg-8 col-xl-9">
+          <p class="text-body-secondary">Найдено товаров: <strong id="found">6</strong></p>
+          <div class="row g-4" id="product-list">
+          <div class="col-12 col-md-6 col-xxl-4" data-category="audio" data-price="54990" data-popular="6" data-name="наушники beyerdynamic dt 1990 pro">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro">
+                <span class="badge badge--gold product-card__badge">Хит</span>
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Аудио</p>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html">Наушники Beyerdynamic DT 1990 Pro</a></h3>
+                <p class="card-text text-body-secondary">Открытые студийные наушники с точным и детальным звуком.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price">54 990 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="headphones" data-name="Наушники Beyerdynamic DT 1990 Pro" data-price="54990" data-image="images/headphones.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xxl-4" data-category="periphery" data-price="10599" data-popular="4" data-name="механическая клавиатура 60% с rgb">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/keyboard.jpg" alt="Механическая клавиатура 60% с RGB">
+                <span class="badge badge--gold product-card__badge">Новинка</span>
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Периферия</p>
+                <h3 class="card-title h5">Механическая клавиатура 60% с RGB</h3>
+                <p class="card-text text-body-secondary">Компактная клавиатура с яркой подсветкой и быстрыми переключателями.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price">10 599 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="keyboard" data-name="Механическая клавиатура 60% с RGB" data-price="10599" data-image="images/keyboard.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xxl-4" data-category="periphery" data-price="9990" data-popular="5" data-name="беспроводная игровая мышь">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/mouse.jpg" alt="Беспроводная игровая мышь">
+                <span class="badge badge--gold product-card__badge">Скидка</span>
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Периферия</p>
+                <h3 class="card-title h5">Беспроводная игровая мышь</h3>
+                <p class="card-text text-body-secondary">Лёгкая мышь с сотовым корпусом и точным сенсором.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price"><span class="product-card__old-price">12 990 ₽</span>9 990 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="mouse" data-name="Беспроводная игровая мышь" data-price="9990" data-image="images/mouse.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xxl-4" data-category="audio" data-price="12990" data-popular="2" data-name="usb-микрофон blue yeti">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/microphone.jpg" alt="USB-микрофон Blue Yeti">
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Аудио</p>
+                <h3 class="card-title h5">USB-микрофон Blue Yeti</h3>
+                <p class="card-text text-body-secondary">Микрофон для стримов, подкастов и звонков. Подключается по USB.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price">12 990 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="microphone" data-name="USB-микрофон Blue Yeti" data-price="12990" data-image="images/microphone.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xxl-4" data-category="video" data-price="32990" data-popular="3" data-name="игровой монитор asus rog">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/monitor.jpg" alt="Игровой монитор ASUS ROG">
+                <span class="badge badge--gold product-card__badge">Хит</span>
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Видео</p>
+                <h3 class="card-title h5">Игровой монитор ASUS ROG</h3>
+                <p class="card-text text-body-secondary">Монитор с высокой частотой обновления для динамичных игр.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price">32 990 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="monitor" data-name="Игровой монитор ASUS ROG" data-price="32990" data-image="images/monitor.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-xxl-4" data-category="video" data-price="7490" data-popular="1" data-name="веб-камера logitech 4k">
+            <div class="card product-card h-100">
+              <div class="product-card__image-wrap">
+                <img class="product-card__image" src="images/webcam.jpeg" alt="Веб-камера Logitech 4K">
+              </div>
+              <div class="card-body">
+                <p class="product-card__category mb-1">Видео</p>
+                <h3 class="card-title h5">Веб-камера Logitech 4K</h3>
+                <p class="card-text text-body-secondary">Камера с разрешением 4K для стримов и видеозвонков.</p>
+              </div>
+              <div class="card-footer product-card__footer">
+                <span class="product-card__price">7 490 ₽</span>
+                <div class="d-flex gap-2">
+                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="webcam" data-name="Веб-камера Logitech 4K" data-price="7490" data-image="images/webcam.jpeg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          </div>
+          <p class="d-none mt-3" id="filter-empty">Таких товаров нет. Попробуйте изменить фильтр.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Модальное окно быстрого просмотра товара -->
+  <div class="modal fade" id="productModal" tabindex="-1" aria-labelledby="productModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="productModalTitle">Товар</h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="row g-4 align-items-center">
+            <div class="col-12 col-md-6 text-center">
+              <img class="product__image" alt="" data-modal-image style="max-height: 260px;">
+            </div>
+            <div class="col-12 col-md-6">
+              <p class="product-card__category mb-1" data-modal-category></p>
+              <p class="text-body-secondary" data-modal-text></p>
+              <p class="product__price mb-3" data-modal-price></p>
+              <button class="btn btn--gold rounded-pill" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Подвал -->
+  <footer class="footer py-5" data-bs-theme="dark">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> ShopProject</a>
+          <p class="text-body-secondary mt-3">Магазин техники для игр, стримов и работы.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="footer__title">Покупателям</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a class="footer__link" href="catalog.html">Каталог</a></li>
+            <li class="mb-2"><a class="footer__link" href="order.html">Корзина</a></li>
+            <li class="mb-2"><a class="footer__link" href="index.html#faq">Доставка и возврат</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2 text-body-secondary"><i class="bi bi-geo-alt"></i> Москва, ул. Магазинная, 1</li>
+            <li class="mb-2"><a class="footer__link" href="tel:+74951234567"><i class="bi bi-telephone"></i> +7 (495) 123-45-67</a></li>
+            <li class="mb-2 text-body-secondary"><i class="bi bi-clock"></i> Ежедневно 10:00–21:00</li>
+            <li class="mb-2"><a class="footer__link" href="mailto:info@shopproject.ru"><i class="bi bi-envelope"></i> info@shopproject.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="text-body-secondary small mb-0">© 2026 ShopProject. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Уведомление о добавлении в корзину (компонент toast) -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка «Наверх» -->
+  <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js?v=gold-1"></script>
+</body>
+</html>
