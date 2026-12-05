@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Наушники Beyerdynamic DT 1990 Pro — gamingshop</title>
+  <title>Наушники Beyerdynamic DT 1990 Pro — GamingShop</title>
   <meta name="description" content="Открытые студийные наушники Beyerdynamic DT 1990 Pro за 54 990 ₽ с гарантией 12 месяцев.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#f7f5ef">
   <link href="css/custom.css?v=gold-1" rel="stylesheet">
 <script src="js/theme.js?v=2"></script>
-  <link href="css/edition.css?v=mobile-grid" rel="stylesheet">
+  <link href="css/edition.css?v=details" rel="stylesheet">
 </head>
 <body>
   <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
@@ -28,7 +28,7 @@
   <!-- Шапка: компонент navbar, закреплён сверху -->
   <nav class="navbar navbar-expand-lg sticky-top header">
     <div class="container">
-      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> gamingshop</a>
+      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
       <button type="button" class="theme-button" aria-label="Тёмная тема" aria-pressed="false">☾</button>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
               aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
@@ -38,7 +38,7 @@
         <ul class="navbar-nav mx-auto">
           <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
           <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
-          <li class="nav-item"><a class="nav-link active" aria-current="page" href="product.html">Товар</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">О магазине</a></li>
           <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
         </ul>
         <a class="header__phone d-none d-xl-inline me-3" href="tel:+74951234567">+7 (495) 123-45-67</a>
@@ -57,10 +57,17 @@
         <ol class="breadcrumb">
           <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
           <li class="breadcrumb-item"><a href="catalog.html">Каталог</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Наушники Beyerdynamic DT 1990 Pro</li>
+          <li class="breadcrumb-item active" aria-current="page" data-product-name>Товар</li>
         </ol>
       </nav>
 
+      <section class="box h-auto mb-5" id="product-missing" hidden>
+        <h1 class="h3">Товар не найден</h1>
+        <p>Выберите другую модель в каталоге.</p>
+        <a class="btn btn--gold rounded-pill" href="catalog.html">В каталог</a>
+      </section>
+
+      <div id="product-detail" hidden>
       <div class="row g-4 g-lg-5 mb-5 flex-lg-row-reverse">
         <div class="col-12 col-lg-6">
           <div class="product__gallery">
@@ -68,11 +75,11 @@
           </div>
         </div>
         <div class="col-12 col-lg-6">
-          <span class="badge badge--gold mb-2">Хит</span>
-          <span class="badge badge--soft mb-2"><i class="bi bi-check-circle"></i> В наличии</span>
+          <span class="badge badge--gold mb-2" data-product-badge>Хит</span>
+          <span class="badge badge--soft mb-2" data-product-stock>В наличии</span>
           <h1 class="section__title mb-3">Наушники Beyerdynamic DT 1990 Pro</h1>
-          <p class="hero__text">Открытые студийные наушники с точным и детальным звуком. Подходят для сведения, игр и долгого прослушивания.</p>
-          <p class="product__price my-4">54 990 ₽</p>
+          <p class="hero__text" data-product-description>Открытые студийные наушники с точным и детальным звуком. Подходят для сведения, игр и долгого прослушивания.</p>
+          <p class="product__price my-4"><del class="product-card__old-price" data-product-old-price hidden></del><span data-product-price>54 990 ₽</span></p>
 
           <!-- Количество и кнопка: main.js берёт число из поля #qty -->
           <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
@@ -102,7 +109,7 @@
         </ul>
         <div class="tab-content">
           <div class="tab-pane fade show active" id="tab-about" role="tabpanel" tabindex="0">
-            <p class="text-body-secondary mb-0">
+            <p class="text-body-secondary mb-0" data-product-about>
               DT 1990 Pro — открытые наушники для работы со звуком. Мягкие велюровые амбушюры не давят даже за несколько
               часов, а открытая конструкция даёт широкую сцену: инструменты и голос слышно отдельно друг от друга.
             </p>
@@ -113,7 +120,7 @@
                 <thead>
                   <tr><th scope="col">Параметр</th><th scope="col">Значение</th></tr>
                 </thead>
-                <tbody>
+                <tbody data-product-specs>
                   <tr><td>Категория</td><td>Наушники</td></tr>
                   <tr><td>Тип</td><td>Полноразмерные, открытые</td></tr>
                   <tr><td>Подключение</td><td>Проводное, кабель 3,5 мм</td></tr>
@@ -140,11 +147,11 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/microphone.jpg" alt="USB-микрофон Blue Yeti">
+                <a class="product-card__image-link" href="product.html?id=microphone"><img class="product-card__image" src="images/microphone.jpg" alt="USB-микрофон Blue Yeti"></a>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Аудио</p>
-                <h3 class="card-title h5">USB-микрофон Blue Yeti</h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=microphone">USB-микрофон Blue Yeti</a></h3>
                 <p class="card-text text-body-secondary">Микрофон для стримов, подкастов и звонков. Подключается по USB.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -160,12 +167,12 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/keyboard.jpg" alt="Механическая клавиатура 60% с RGB">
+                <a class="product-card__image-link" href="product.html?id=keyboard"><img class="product-card__image" src="images/keyboard.jpg" alt="Механическая клавиатура 60% с RGB"></a>
                 <span class="badge badge--gold product-card__badge">Новинка</span>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Периферия</p>
-                <h3 class="card-title h5">Механическая клавиатура 60% с RGB</h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=keyboard">Механическая клавиатура 60% с RGB</a></h3>
                 <p class="card-text text-body-secondary">Компактная клавиатура с яркой подсветкой и быстрыми переключателями.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -181,11 +188,11 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/webcam.jpeg" alt="Веб-камера Logitech 4K">
+                <a class="product-card__image-link" href="product.html?id=webcam"><img class="product-card__image" src="images/webcam.jpeg" alt="Веб-камера Logitech 4K"></a>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Видео</p>
-                <h3 class="card-title h5">Веб-камера Logitech 4K</h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=webcam">Веб-камера Logitech 4K</a></h3>
                 <p class="card-text text-body-secondary">Камера с разрешением 4K для стримов и видеозвонков.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -198,6 +205,7 @@
               </div>
             </div>
           </div>
+      </div>
       </div>
     </div>
   </main>
@@ -219,7 +227,8 @@
               <p class="product-card__category mb-1" data-modal-category></p>
               <p class="text-body-secondary" data-modal-text></p>
               <p class="product__price mb-3" data-modal-price></p>
-              <button class="btn btn--gold rounded-pill" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
+              <a class="btn btn--outline rounded-pill me-2 mb-2" data-modal-details href="product.html">Открыть товар</a>
+              <button class="btn btn--gold rounded-pill mb-2" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
             </div>
           </div>
         </div>
@@ -232,7 +241,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-12 col-md-5">
-          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> gamingshop</a>
+          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
           <p class="text-body-secondary mt-3">Магазин техники для игр, стримов и работы.</p>
         </div>
         <div class="col-6 col-md-3">
@@ -240,6 +249,7 @@
           <ul class="list-unstyled">
             <li class="mb-2"><a class="footer__link" href="catalog.html">Каталог</a></li>
             <li class="mb-2"><a class="footer__link" href="cart.html">Корзина</a></li>
+            <li class="mb-2"><a class="footer__link" href="about.html">О магазине</a></li>
             <li class="mb-2"><a class="footer__link" href="index.html#faq">Доставка и возврат</a></li>
           </ul>
         </div>
@@ -254,7 +264,7 @@
         </div>
       </div>
       <hr>
-      <p class="text-body-secondary small mb-0">© 2026 gamingshop. Все права защищены.</p>
+      <p class="text-body-secondary small mb-0">© 2026 GamingShop. Все права защищены.</p>
     </div>
   </footer>
 
@@ -274,9 +284,10 @@
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script defer src="js/data.js?v=5"></script>
   <script defer src="js/cart.js?v=6"></script>
-  <script defer src="js/modal.js?v=4"></script>
+  <script defer src="js/modal.js?v=5"></script>
   <script defer src="js/validation.js?v=3"></script>
-  <script defer src="js/catalog.js?v=5"></script>
+  <script defer src="js/catalog.js?v=6"></script>
+  <script defer src="js/product.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

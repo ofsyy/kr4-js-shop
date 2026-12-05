@@ -71,13 +71,13 @@ func main() {
 
 	files := http.FileServer(http.Dir("."))
 	mux.Handle("GET /{$}", files)
-	for _, page := range []string{"index", "catalog", "product", "cart", "order", "contacts"} {
+	for _, page := range []string{"index", "catalog", "product", "cart", "order", "contacts", "about"} {
 		mux.Handle("GET /"+page+".html", files)
 	}
 	for _, directory := range []string{"css", "js", "images", "vendor", "wasm", "practices"} {
 		mux.Handle("GET /"+directory+"/", files)
 	}
 
-	log.Println("ShopProject: http://127.0.0.1:8080")
+	log.Println("GamingShop: http://127.0.0.1:8080")
 	log.Fatal(http.ListenAndServe("127.0.0.1:8080", mux))
 }

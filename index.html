@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>gamingshop — техника для игр и стримов</title>
-  <meta name="description" content="Интернет-магазин gamingshop: наушники, микрофоны, клавиатуры и мониторы с гарантией 12 месяцев и доставкой за 1 день.">
+  <title>GamingShop — техника для игр и стримов</title>
+  <meta name="description" content="Интернет-магазин GamingShop: наушники, микрофоны, клавиатуры и мониторы с гарантией 12 месяцев и доставкой за 1 день.">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Шрифты Google Fonts -->
@@ -20,7 +20,7 @@
   <meta name="theme-color" content="#f7f5ef">
   <link href="css/custom.css?v=gold-1" rel="stylesheet">
 <script src="js/theme.js?v=2"></script>
-  <link href="css/edition.css?v=mobile-grid" rel="stylesheet">
+  <link href="css/edition.css?v=details" rel="stylesheet">
 </head>
 <body>
   <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
@@ -28,7 +28,7 @@
   <!-- Шапка: компонент navbar, закреплён сверху -->
   <nav class="navbar navbar-expand-lg sticky-top header">
     <div class="container">
-      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> gamingshop</a>
+      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
       <button type="button" class="theme-button" aria-label="Тёмная тема" aria-pressed="false">☾</button>
       <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
               aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
@@ -38,7 +38,7 @@
         <ul class="navbar-nav mx-auto">
           <li class="nav-item"><a class="nav-link active" aria-current="page" href="index.html">Главная</a></li>
           <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
-          <li class="nav-item"><a class="nav-link" href="product.html">Товар</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">О магазине</a></li>
           <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
         </ul>
         <a class="header__phone d-none d-xl-inline me-3" href="tel:+74951234567">+7 (495) 123-45-67</a>
@@ -65,7 +65,7 @@
         <div class="col-12 col-lg-6">
           <!-- Сетка из товаров (CSS Grid) -->
           <div class="hero__grid">
-            <a class="hero__tile hero__lead" href="product.html"><img src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro"><span class="hero-caption">Beyerdynamic · DT 1990 Pro</span></a>
+            <a class="hero__tile hero__lead" href="product.html?id=headphones"><img src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro"><span class="hero-caption">Beyerdynamic · DT 1990 Pro</span></a>
             <a class="hero__tile" href="catalog.html#periphery"><img src="images/mouse.jpg" alt="Беспроводная игровая мышь"></a>
             <a class="hero__tile" href="catalog.html#video"><img src="images/monitor.jpg" alt="Игровой монитор ASUS ROG"></a>
             <a class="hero__tile hero__tile--gold text-decoration-none" href="catalog.html">
@@ -166,12 +166,12 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro">
+                <a class="product-card__image-link" href="product.html?id=headphones"><img class="product-card__image" src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro"></a>
                 <span class="badge badge--gold product-card__badge">Хит</span>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Аудио</p>
-                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html">Наушники Beyerdynamic DT 1990 Pro</a></h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=headphones">Наушники Beyerdynamic DT 1990 Pro</a></h3>
                 <p class="card-text text-body-secondary">Открытые студийные наушники с точным и детальным звуком.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -187,12 +187,12 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/mouse.jpg" alt="Беспроводная игровая мышь">
+                <a class="product-card__image-link" href="product.html?id=mouse"><img class="product-card__image" src="images/mouse.jpg" alt="Беспроводная игровая мышь"></a>
                 <span class="badge badge--gold product-card__badge">Скидка</span>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Периферия</p>
-                <h3 class="card-title h5">Беспроводная игровая мышь</h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=mouse">Беспроводная игровая мышь</a></h3>
                 <p class="card-text text-body-secondary">Лёгкая мышь с сотовым корпусом и точным сенсором.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -208,12 +208,12 @@
           <div class="col-12 col-md-6 col-lg-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/keyboard.jpg" alt="Механическая клавиатура 60% с RGB">
+                <a class="product-card__image-link" href="product.html?id=keyboard"><img class="product-card__image" src="images/keyboard.jpg" alt="Механическая клавиатура 60% с RGB"></a>
                 <span class="badge badge--gold product-card__badge">Новинка</span>
               </div>
               <div class="card-body">
                 <p class="product-card__category mb-1">Периферия</p>
-                <h3 class="card-title h5">Механическая клавиатура 60% с RGB</h3>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html?id=keyboard">Механическая клавиатура 60% с RGB</a></h3>
                 <p class="card-text text-body-secondary">Компактная клавиатура с яркой подсветкой и быстрыми переключателями.</p>
               </div>
               <div class="card-footer product-card__footer">
@@ -273,7 +273,7 @@
               <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#faq-list1" aria-expanded="true" aria-controls="faq-list1">Сколько идёт доставка?</button>
             </h3>
             <div id="faq-list1" class="accordion-collapse collapse show" data-bs-parent="#faq-list">
-              <div class="accordion-body text-body-secondary">По Москве доставляем за 1 день, по России — от 2 до 5 дней. При заказе от 10 000 ₽ доставка бесплатная.</div>
+              <div class="accordion-body text-body-secondary">По Москве курьер обычно привозит заказ на следующий день, а доставка почтой в другие города занимает от 2 до 5 дней. При оформлении можно выбрать курьера, почту или бесплатный самовывоз. Стоимость появится в корзине сразу после выбора способа доставки. При заказе от 10 000 ₽ доставка бесплатная.</div>
             </div>
           </div>
           <div class="accordion-item">
@@ -281,7 +281,7 @@
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-list2" aria-expanded="false" aria-controls="faq-list2">Можно ли вернуть товар?</button>
             </h3>
             <div id="faq-list2" class="accordion-collapse collapse" data-bs-parent="#faq-list">
-              <div class="accordion-body text-body-secondary">Да, в течение 14 дней, если товар не понравился. Сохраните упаковку и чек — деньги вернём на карту.</div>
+              <div class="accordion-body text-body-secondary">Если покупка не подошла, обратитесь к нам в течение 14 дней. Укажите номер заказа и напишите, какой товар хотите вернуть. Сохраните упаковку, комплект и документы о покупке: так будет проще сверить товар. Контакты для обращения указаны на странице «Контакты».</div>
             </div>
           </div>
           <div class="accordion-item">
@@ -289,7 +289,7 @@
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-list3" aria-expanded="false" aria-controls="faq-list3">Есть ли гарантия?</button>
             </h3>
             <div id="faq-list3" class="accordion-collapse collapse" data-bs-parent="#faq-list">
-              <div class="accordion-body text-body-secondary">На все товары действует гарантия 12 месяцев. Если что-то сломается, отремонтируем или заменим.</div>
+              <div class="accordion-body text-body-secondary">Гарантия на товары составляет 12 месяцев. Если устройство перестало работать, напишите нам и укажите модель, номер заказа и когда появилась неисправность. Например, если у клавиатуры перестала срабатывать клавиша, уточните, какая именно. По описанию мы подскажем, как передать товар на проверку.</div>
             </div>
           </div>
           <div class="accordion-item">
@@ -297,7 +297,7 @@
               <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-list4" aria-expanded="false" aria-controls="faq-list4">Как оплатить заказ?</button>
             </h3>
             <div id="faq-list4" class="accordion-collapse collapse" data-bs-parent="#faq-list">
-              <div class="accordion-body text-body-secondary">Картой на сайте, по СБП или при получении — наличными или картой курьеру.</div>
+              <div class="accordion-body text-body-secondary">Способ оплаты можно выбрать при оформлении заказа. Сначала добавьте товары в корзину и укажите способ доставки, чтобы увидеть итоговую сумму. Затем отметьте оплату картой или при получении и заполните контактные данные. В учебной версии сайта оплата не списывается.</div>
             </div>
           </div>
         </div>
@@ -352,7 +352,8 @@
               <p class="product-card__category mb-1" data-modal-category></p>
               <p class="text-body-secondary" data-modal-text></p>
               <p class="product__price mb-3" data-modal-price></p>
-              <button class="btn btn--gold rounded-pill" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
+              <a class="btn btn--outline rounded-pill me-2 mb-2" data-modal-details href="product.html">Открыть товар</a>
+              <button class="btn btn--gold rounded-pill mb-2" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
             </div>
           </div>
         </div>
@@ -365,7 +366,7 @@
     <div class="container">
       <div class="row g-4">
         <div class="col-12 col-md-5">
-          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> gamingshop</a>
+          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
           <p class="text-body-secondary mt-3">Магазин техники для игр, стримов и работы.</p>
         </div>
         <div class="col-6 col-md-3">
@@ -373,6 +374,7 @@
           <ul class="list-unstyled">
             <li class="mb-2"><a class="footer__link" href="catalog.html">Каталог</a></li>
             <li class="mb-2"><a class="footer__link" href="cart.html">Корзина</a></li>
+            <li class="mb-2"><a class="footer__link" href="about.html">О магазине</a></li>
             <li class="mb-2"><a class="footer__link" href="index.html#faq">Доставка и возврат</a></li>
           </ul>
         </div>
@@ -387,7 +389,7 @@
         </div>
       </div>
       <hr>
-      <p class="text-body-secondary small mb-0">© 2026 gamingshop. Все права защищены.</p>
+      <p class="text-body-secondary small mb-0">© 2026 GamingShop. Все права защищены.</p>
     </div>
   </footer>
 
@@ -407,9 +409,9 @@
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script defer src="js/data.js?v=5"></script>
   <script defer src="js/cart.js?v=6"></script>
-  <script defer src="js/modal.js?v=4"></script>
+  <script defer src="js/modal.js?v=5"></script>
   <script defer src="js/validation.js?v=3"></script>
-  <script defer src="js/catalog.js?v=5"></script>
+  <script defer src="js/catalog.js?v=6"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

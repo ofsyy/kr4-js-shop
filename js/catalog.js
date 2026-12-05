@@ -20,9 +20,11 @@ if (cardTemplate) {
     image.alt = product.title;
     card.querySelector('.product-card__category').textContent = product.group;
     card.querySelector('.card-text').textContent = product.description;
-    const title = card.querySelector('.card-title');
-    if (product.id === 'headphones') title.firstElementChild.textContent = product.title;
-    else title.textContent = product.title;
+    const url = 'product.html?id=' + encodeURIComponent(product.id);
+    const title = card.querySelector('.card-title a');
+    title.textContent = product.title;
+    title.href = url;
+    card.querySelector('.product-card__image-link').href = url;
     const price = card.querySelector('.product-card__price');
     price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
     if (product.oldPrice > product.price) {

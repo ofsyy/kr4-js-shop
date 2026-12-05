@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ru" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О магазине — GamingShop</title>
+  <meta name="description" content="О GamingShop: ассортимент техники, избранное, доставка и оформление заказа.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+
+  <!-- Шрифты Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap и иконки Bootstrap Icons через CDN -->
+  <link href="vendor/bootstrap.min.css" rel="stylesheet">
+  <link href="vendor/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- Свои стили подключаем после Bootstrap -->
+  <meta name="theme-color" content="#f7f5ef">
+  <link href="css/custom.css?v=gold-1" rel="stylesheet">
+<script src="js/theme.js?v=2"></script>
+  <link href="css/edition.css?v=details" rel="stylesheet">
+</head>
+<body>
+  <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
+
+  <!-- Шапка: компонент navbar, закреплён сверху -->
+  <nav class="navbar navbar-expand-lg sticky-top header">
+    <div class="container">
+      <a class="navbar-brand header__logo" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
+      <button type="button" class="theme-button" aria-label="Тёмная тема" aria-pressed="false">☾</button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainMenu"
+              aria-controls="mainMenu" aria-expanded="false" aria-label="Открыть меню">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainMenu">
+        <ul class="navbar-nav mx-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Главная</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalog.html">Каталог</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="about.html">О магазине</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacts.html">Контакты</a></li>
+        </ul>
+        <a class="header__phone d-none d-xl-inline me-3" href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <!-- Корзина: число товаров обновляет main.js -->
+        <a class="btn btn--gold rounded-pill px-4" href="cart.html">
+          <i class="bi bi-bag"></i> Корзина <span class="badge rounded-pill ms-1 header__cart-count">0</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="content" class="section">
+    <div class="container">
+      <nav aria-label="Хлебные крошки">
+        <ol class="breadcrumb">
+          <li class="breadcrumb-item"><a href="index.html">Главная</a></li>
+          <li class="breadcrumb-item active" aria-current="page">О магазине</li>
+        </ol>
+      </nav>
+
+      <div class="row align-items-center g-4 mb-5">
+        <div class="col-12 col-lg-6">
+          <h1 class="section__title mb-3">О магазине</h1>
+          <p class="hero__text">GamingShop — магазин техники для игр, стримов и работы за компьютером.</p>
+          <p class="text-body-secondary">В каталоге можно собрать весь сетап или подобрать одну вещь: удобную мышь, микрофон для звонков, наушники или накопитель для файлов.</p>
+          <a class="btn btn--gold rounded-pill mt-2" href="catalog.html">Посмотреть каталог</a>
+        </div>
+        <div class="col-12 col-lg-6">
+          <div class="about-gallery">
+            <a class="hero__tile" href="product.html?id=headphones"><img src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro"></a>
+            <a class="hero__tile" href="product.html?id=dualsense"><img src="images/dualsense.png" alt="Геймпад PS5 DualSense"></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="row align-items-start g-3 mb-5">
+        <div class="col-12 col-lg-5"><h2 class="section__title mb-0">Как устроен магазин</h2></div>
+        <div class="col-12 col-lg-7">
+          <p class="hero__text mb-2">Подбор начинается с задачи. Для игр можно выбрать геймпад и монитор, для стрима — веб-камеру и микрофон, а для хранения записей и игр — внешний SSD.</p>
+          <p class="text-body-secondary mb-0">В каталоге можно отфильтровать товары по категории и цене. Если нужно сравнить несколько вариантов, отметьте их сердечком, а потом включите фильтр «Только избранное».</p>
+        </div>
+      </div>
+
+      <h2 class="section__title">Что есть в каталоге</h2>
+      <div class="features mb-5">
+        <article class="feature">
+          <i class="bi bi-headphones box__icon" aria-hidden="true"></i>
+          <h3 class="feature__title">Аудио</h3>
+          <p class="feature__text mb-3">Наушники и микрофоны для игр, звонков и записи голоса.</p>
+          <a href="catalog.html#audio">Смотреть аудиотехнику</a>
+        </article>
+        <article class="feature">
+          <i class="bi bi-controller box__icon" aria-hidden="true"></i>
+          <h3 class="feature__title">Периферия</h3>
+          <p class="feature__text mb-3">Геймпад, клавиатура, мышь и накопитель для рабочего стола и игр.</p>
+          <a href="catalog.html#periphery">Смотреть периферию</a>
+        </article>
+        <article class="feature">
+          <i class="bi bi-display box__icon" aria-hidden="true"></i>
+          <h3 class="feature__title">Видео</h3>
+          <p class="feature__text mb-3">Монитор для игр и веб-камера для видеосвязи и стримов.</p>
+          <a href="catalog.html#video">Смотреть видеотехнику</a>
+        </article>
+      </div>
+
+      <section class="box h-auto">
+        <h2 class="h5">Как оформить заказ</h2>
+        <p class="text-body-secondary">Выберите товары, добавьте их в корзину и укажите способ доставки. В корзине появятся сумма товаров, экономия и итог. Если остались вопросы о покупке, откройте ответы на главной или форму обратной связи.</p>
+        <a class="btn btn--outline rounded-pill me-2 mb-2" href="index.html#faq">Вопросы и ответы</a>
+        <a class="btn btn--gold rounded-pill mb-2" href="contacts.html">Связаться с магазином</a>
+      </section>
+    </div>
+  </main>
+
+  <!-- Подвал -->
+  <footer class="footer py-5">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-12 col-md-5">
+          <a class="navbar-brand header__logo fs-4" href="index.html"><i class="bi bi-bag"></i> GamingShop</a>
+          <p class="text-body-secondary mt-3">Магазин техники для игр, стримов и работы.</p>
+        </div>
+        <div class="col-6 col-md-3">
+          <h3 class="footer__title">Покупателям</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2"><a class="footer__link" href="catalog.html">Каталог</a></li>
+            <li class="mb-2"><a class="footer__link" href="cart.html">Корзина</a></li>
+            <li class="mb-2"><a class="footer__link" href="about.html">О магазине</a></li>
+            <li class="mb-2"><a class="footer__link" href="index.html#faq">Доставка и возврат</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-md-4">
+          <h3 class="footer__title">Контакты</h3>
+          <ul class="list-unstyled">
+            <li class="mb-2 text-body-secondary"><i class="bi bi-geo-alt"></i> Москва, ул. Магазинная, 1</li>
+            <li class="mb-2"><a class="footer__link" href="tel:+74951234567"><i class="bi bi-telephone"></i> +7 (495) 123-45-67</a></li>
+            <li class="mb-2 text-body-secondary"><i class="bi bi-clock"></i> Ежедневно 10:00–21:00</li>
+            <li class="mb-2"><a class="footer__link" href="mailto:info@shopproject.ru"><i class="bi bi-envelope"></i> info@shopproject.ru</a></li>
+          </ul>
+        </div>
+      </div>
+      <hr>
+      <p class="text-body-secondary small mb-0">© 2026 GamingShop. Все права защищены.</p>
+    </div>
+  </footer>
+
+  <!-- Уведомление о добавлении в корзину (компонент toast) -->
+  <div class="toast-container position-fixed bottom-0 start-0 p-3">
+    <div class="toast" id="cart-toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body"></div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Закрыть"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Кнопка «Наверх» -->
+  <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
+
+  <script src="vendor/bootstrap.bundle.min.js"></script>
+  <script defer src="js/data.js?v=5"></script>
+  <script defer src="js/cart.js?v=6"></script>
+  <script defer src="js/modal.js?v=5"></script>
+  <script defer src="js/validation.js?v=3"></script>
+  <script defer src="js/catalog.js?v=6"></script>
+  <script defer src="js/main.js"></script>
+</body>
+</html>
