@@ -148,3 +148,20 @@ main.section h1 { font-size:clamp(1.8rem,4vw,3.6rem);letter-spacing:-.04em; }
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: .75rem;
 }
+
+.comparison-table th,
+.comparison-table td {
+  min-width: 9rem;
+  vertical-align: top;
+}
+
+.comparison-table th:first-child,
+.comparison-table td:first-child {
+  min-width: 6rem;
+}
+
+@media (max-width: 767.98px) {
+  .product-grid .compare-choice + .form-check-label {
+    font-size: .82rem;
+  }
+}

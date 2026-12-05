@@ -133,6 +133,10 @@ const deliverySelect = document.getElementById('delivery');
 let cartCalculator;
 let cartReady = false;
 let cartRenderVersion = 0;
+const promoForm = document.getElementById('promo-form');
+const promoInput = document.getElementById('promo-code');
+let promoCode = '';
+
 const orderButton = document.querySelector('button[form="order-form"]');
 
 function quantityButton(item, delta) {
@@ -157,7 +161,7 @@ async function renderCart() {
 
   let totals;
   try {
-    totals = await cartCalculator(cart, deliverySelect.value);
+    totals = await cartCalculator(cart, deliverySelect.value, promoCode);
   } catch (error) {
     if (version === cartRenderVersion) showCartError(error);
     return;
@@ -212,6 +216,7 @@ async function renderCart() {
 
   document.getElementById('cart-empty').classList.toggle('d-none', cart.length > 0);
   updateSummary(totals);
+  updatePromo(totals);
   cartReady = true;
   if (orderButton) orderButton.disabled = false;
 }
@@ -231,12 +236,31 @@ function updateSummary(totals) {
   document.getElementById('discount-row').classList.toggle('d-none', totals.discount === 0);
 }
 
-async function calculateOnServer(cart, delivery) {
+function setPromo(code) {
+  promoCode = code.trim().toUpperCase();
+  promoInput.value = promoCode;
+  try { sessionStorage.setItem('shop-promo', promoCode); } catch {}
+}
+
+function updatePromo(totals) {
+  document.getElementById('summary-promo').textContent = '−' + formatPrice(totals.promoDiscount);
+  document.getElementById('promo-row').classList.toggle('d-none', totals.promoDiscount === 0);
+  document.getElementById('promo-remove').classList.toggle('d-none', !promoCode);
+  let message = '';
+  if (promoCode) {
+    if (!totals.promoApplied) message = 'Промокод не найден.';
+    else if (!totals.subtotal) message = 'Добавьте товары, чтобы получить скидку 5%.';
+    else message = 'Промокод применён. Скидка 5%.';
+  }
+  document.getElementById('promo-status').textContent = message;
+}
+
+async function calculateOnServer(cart, delivery, promo) {
   const items = cart.map(({ id, qty }) => ({ id, qty }));
   const response = await fetch('/api/cart', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ items, delivery })
+    body: JSON.stringify({ items, delivery, promo })
   });
   if (!response.ok) throw new Error('HTTP ' + response.status);
   return response.json();
@@ -252,7 +276,7 @@ async function startWasm() {
     document.head.append(script);
   });
   const runtime = new Go();
-  const response = await fetch('wasm/cart.wasm?v=2');
+  const response = await fetch('wasm/cart.wasm?v=3');
   if (!response.ok) throw new Error('HTTP ' + response.status);
   const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), runtime.importObject);
   void runtime.run(instance);
@@ -266,6 +290,8 @@ function showCartError(error) {
     document.getElementById(id).textContent = '—';
   }
   document.getElementById('discount-row').classList.add('d-none');
+  document.getElementById('promo-row').classList.add('d-none');
+  document.getElementById('promo-status').textContent = '';
   console.error('Ошибка расчёта корзины', error);
 }
 
@@ -288,6 +314,20 @@ if (deliverySelect) {
   deliverySelect.addEventListener('change', () => {
     try { sessionStorage.setItem('shop-delivery', deliverySelect.value); } catch {}
     renderCart();
+  });
+}
+
+if (promoForm) {
+  try { setPromo(sessionStorage.getItem('shop-promo') || ''); } catch {}
+  promoForm.addEventListener('submit', event => {
+    event.preventDefault();
+    setPromo(promoInput.value);
+    renderCart();
+  });
+  document.getElementById('promo-remove').addEventListener('click', () => {
+    setPromo('');
+    renderCart();
+    promoInput.focus();
   });
 }
 

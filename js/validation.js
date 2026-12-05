@@ -16,6 +16,7 @@ document.querySelectorAll('.needs-validation').forEach(function (form) {
       form.reset();
       form.classList.remove('was-validated');
       if (form.id === 'order-form') {
+        setPromo('');
         saveCart([]); // заказ оформлен — очищаем корзину
       }
     } else {

@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Корзина — GamingShop</title>
+  <title>Оформление заказа — GamingShop</title>
   <meta name="description" content="Корзина и оформление заказа в GamingShop.">
+  <meta name="robots" content="noindex, follow">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Шрифты Google Fonts -->
@@ -20,7 +21,7 @@
   <meta name="theme-color" content="#f7f5ef">
   <link href="css/custom.css?v=gold-1" rel="stylesheet">
 <script src="js/theme.js?v=2"></script>
-  <link href="css/edition.css?v=details" rel="stylesheet">
+  <link href="css/edition.css?v=seo" rel="stylesheet">
 </head>
 <body>
   <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
@@ -150,6 +151,16 @@
             <div class="summary__row"><span>Доставка</span><span id="summary-delivery">—</span></div>
             <progress class="shipping-progress" max="10000" value="0" aria-label="До бесплатной доставки"></progress><p class="trust mb-0" id="shipping-hint" aria-live="polite">Загружаем расчёт корзины…</p>
             <div class="summary__row d-none" id="discount-row"><span>Экономия на товарах</span><span id="summary-discount"></span></div>
+            <form id="promo-form" class="mt-3">
+              <label class="form-label fw-semibold" for="promo-code">Промокод</label>
+              <div class="d-flex flex-wrap gap-2">
+                <input class="form-control" id="promo-code" type="text" maxlength="24" placeholder="GAME5" autocomplete="off">
+                <button class="btn btn--outline rounded-pill" type="submit">Применить</button>
+                <button class="btn btn--outline rounded-pill d-none" id="promo-remove" type="button">Убрать</button>
+              </div>
+              <p class="trust mb-0 mt-2" id="promo-status" role="status"></p>
+            </form>
+            <div class="summary__row d-none" id="promo-row"><span>Скидка по промокоду</span><span id="summary-promo"></span></div>
             <div class="summary__total"><span>Итого</span><span class="summary__price" id="summary-total">—</span></div>
             <button type="submit" form="order-form" disabled class="btn btn--gold btn-lg rounded-pill w-100 mt-4">Оформить заказ</button>
           </div>
@@ -205,10 +216,10 @@
 
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script defer src="js/data.js?v=5"></script>
-  <script defer src="js/cart.js?v=6"></script>
-  <script defer src="js/modal.js?v=5"></script>
-  <script defer src="js/validation.js?v=3"></script>
-  <script defer src="js/catalog.js?v=6"></script>
+  <script defer src="js/cart.js?v=7"></script>
+  <script defer src="js/modal.js?v=6"></script>
+  <script defer src="js/validation.js?v=4"></script>
+  <script defer src="js/catalog.js?v=7"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

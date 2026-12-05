@@ -22,6 +22,7 @@ type cartRequest struct {
 		Qty int64  `json:"qty"`
 	} `json:"items"`
 	Delivery string `json:"delivery"`
+	Promo    string `json:"promo"`
 }
 
 func cartHandler(catalog map[string]catalogProduct) http.HandlerFunc {
@@ -48,7 +49,7 @@ func cartHandler(catalog map[string]catalogProduct) http.HandlerFunc {
 		}
 
 		w.Header().Set("Content-Type", "application/json")
-		json.NewEncoder(w).Encode(calculateCart(items, fee))
+		json.NewEncoder(w).Encode(calculateCart(items, fee, request.Promo))
 	}
 }
 
@@ -74,6 +75,10 @@ func main() {
 	for _, page := range []string{"index", "catalog", "product", "cart", "order", "contacts", "about"} {
 		mux.Handle("GET /"+page+".html", files)
 	}
+	for _, product := range products {
+		mux.Handle("GET /product-"+product.ID+".html", files)
+	}
+	mux.Handle("GET /sitemap.xml", files)
 	for _, directory := range []string{"css", "js", "images", "vendor", "wasm", "practices"} {
 		mux.Handle("GET /"+directory+"/", files)
 	}

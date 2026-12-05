@@ -21,7 +21,7 @@ if (productModal) {
     image.src = product.image;
     image.alt = product.title;
 
-    productModal.querySelector('[data-modal-details]').href = 'product.html?id=' + encodeURIComponent(product.id);
+    productModal.querySelector('[data-modal-details]').href = 'product-' + encodeURIComponent(product.id) + '.html';
     modalButton.dataset.addToCart = product.id;
     modalButton.disabled = !product.isAvailable;
   });

@@ -5,6 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Каталог — GamingShop</title>
   <meta name="description" content="Каталог техники GamingShop: аудио, периферия и видео. Поиск, фильтр и сортировка по цене.">
+  <link rel="canonical" href="https://ofsyy.github.io/kr4-js-shop/catalog.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Каталог — GamingShop">
+  <meta property="og:description" content="Каталог техники GamingShop: аудио, периферия и видео. Поиск, фильтр и сортировка по цене.">
+  <meta property="og:url" content="https://ofsyy.github.io/kr4-js-shop/catalog.html">
+  <meta property="og:image" content="https://ofsyy.github.io/kr4-js-shop/images/headphones.jpg">
+  <meta property="og:image:alt" content="Наушники Beyerdynamic DT 1990 Pro">
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
 
   <!-- Шрифты Google Fonts -->
@@ -20,7 +27,7 @@
   <meta name="theme-color" content="#f7f5ef">
   <link href="css/custom.css?v=gold-1" rel="stylesheet">
 <script src="js/theme.js?v=2"></script>
-  <link href="css/edition.css?v=details" rel="stylesheet">
+  <link href="css/edition.css?v=seo" rel="stylesheet">
 </head>
 <body>
   <a class="visually-hidden-focusable btn btn--gold" href="#content">К содержимому</a>
@@ -126,6 +133,11 @@
             <p class="product-output mb-0"></p>
           </details>
           <p class="text-body-secondary" role="status">Найдено товаров: <strong id="found">0</strong></p>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            <button class="btn btn--outline rounded-pill" id="compare-open" type="button" data-bs-toggle="modal" data-bs-target="#compare-modal" disabled>Сравнить (0)</button>
+            <button class="btn btn--outline btn-sm rounded-pill d-none" id="compare-clear" type="button">Очистить</button>
+            <span class="trust" id="compare-status" role="status">Выберите от 2 до 3 товаров</span>
+          </div>
           <div class="row g-4 product-grid" id="product-list"></div>
           <template id="card-template"><div class="col-12 col-md-6 col-xxl-4">
             <div class="card product-card h-100">
@@ -137,6 +149,10 @@
                 <p class="product-card__category mb-1"></p>
                 <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html"></a></h3>
                 <p class="card-text text-body-secondary"></p>
+                <label class="form-check mt-2 mb-0">
+                  <input class="form-check-input compare-choice" type="checkbox">
+                  <span class="form-check-label">Сравнить</span>
+                </label>
               </div>
               <div class="card-footer product-card__footer">
                 <span class="product-card__price"></span>
@@ -179,6 +195,22 @@
               <a class="btn btn--outline rounded-pill me-2 mb-2" data-modal-details href="product.html">Открыть товар</a>
               <button class="btn btn--gold rounded-pill mb-2" type="button" data-add-to-cart="" data-bs-dismiss="modal"><i class="bi bi-bag-plus"></i> В корзину</button>
             </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" id="compare-modal" tabindex="-1" aria-labelledby="compare-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title h5" id="compare-title">Сравнение товаров</h2>
+          <button class="btn-close" type="button" data-bs-dismiss="modal" aria-label="Закрыть"></button>
+        </div>
+        <div class="modal-body">
+          <div class="table-responsive" tabindex="0" aria-label="Таблица сравнения">
+            <table class="table comparison-table" id="compare-table"></table>
           </div>
         </div>
       </div>
@@ -232,10 +264,11 @@
 
   <script src="vendor/bootstrap.bundle.min.js"></script>
   <script defer src="js/data.js?v=5"></script>
-  <script defer src="js/cart.js?v=6"></script>
-  <script defer src="js/modal.js?v=5"></script>
-  <script defer src="js/validation.js?v=3"></script>
-  <script defer src="js/catalog.js?v=6"></script>
+  <script defer src="js/cart.js?v=7"></script>
+  <script defer src="js/modal.js?v=6"></script>
+  <script defer src="js/validation.js?v=4"></script>
+  <script defer src="js/catalog.js?v=7"></script>
+  <script defer src="js/compare.js"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

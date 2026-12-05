@@ -21,12 +21,24 @@ func TestCalculateCart(t *testing.T) {
 	}
 	for _, test := range tests {
 		t.Run(test.name, func(t *testing.T) {
-			got := calculateCart(test.items, test.fee)
+			got := calculateCart(test.items, test.fee, "")
 			if got.Subtotal != test.subtotal || got.Delivery != test.delivery ||
 				got.Discount != test.discount || got.Remaining != test.remaining || got.Total != test.subtotal+test.delivery ||
 				got.Progress != freeDeliveryFrom-test.remaining || !slices.Equal(got.LineTotals, test.lines) {
 				t.Fatalf("unexpected totals: %+v", got)
 			}
 		})
+	}
+}
+
+func TestPromoCode(t *testing.T) {
+	items := []cartItem{{price: 9990, quantity: 1, oldPrice: 12990}}
+	valid := calculateCart(items, 500, " game5 ")
+	if !valid.PromoApplied || valid.PromoDiscount != 499 || valid.Total != 9991 || valid.Delivery != 500 {
+		t.Fatalf("wrong total with promo: %+v", valid)
+	}
+	invalid := calculateCart(items, 500, "GAME50")
+	if invalid.PromoApplied || invalid.PromoDiscount != 0 || invalid.Total != 10490 {
+		t.Fatalf("unknown code changed total: %+v", invalid)
 	}
 }

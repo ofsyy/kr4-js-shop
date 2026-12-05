@@ -15,13 +15,15 @@ func calculateForBrowser(_ js.Value, args []js.Value) any {
 		}
 	}
 
-	result := calculateCart(items, deliveryFees[args[1].String()])
+	result := calculateCart(items, deliveryFees[args[1].String()], args[2].String())
 	lineTotals := make([]any, len(result.LineTotals))
 	for index, price := range result.LineTotals {
 		lineTotals[index] = price
 	}
 
 	return map[string]any{
+		"promoDiscount":    result.PromoDiscount,
+		"promoApplied":     result.PromoApplied,
 		"lineTotals":       lineTotals,
 		"subtotal":         result.Subtotal,
 		"discount":         result.Discount,

@@ -20,7 +20,7 @@ if (cardTemplate) {
     image.alt = product.title;
     card.querySelector('.product-card__category').textContent = product.group;
     card.querySelector('.card-text').textContent = product.description;
-    const url = 'product.html?id=' + encodeURIComponent(product.id);
+    const url = 'product-' + encodeURIComponent(product.id) + '.html';
     const title = card.querySelector('.card-title a');
     title.textContent = product.title;
     title.href = url;

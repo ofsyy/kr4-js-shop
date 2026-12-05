@@ -1,5 +1,7 @@
 package main
 
+import "strings"
+
 const freeDeliveryFrom int64 = 10_000
 
 var deliveryFees = map[string]int64{"courier": 500, "pickup": 0, "post": 350}
@@ -11,6 +13,8 @@ type cartItem struct {
 }
 
 type cartTotals struct {
+	PromoDiscount    int64   `json:"promoDiscount"`
+	PromoApplied     bool    `json:"promoApplied"`
 	LineTotals       []int64 `json:"lineTotals"`
 	Subtotal         int64   `json:"subtotal"`
 	Discount         int64   `json:"discount"`
@@ -22,7 +26,7 @@ type cartTotals struct {
 }
 
 // Суммы храним целыми числами в рублях.
-func calculateCart(items []cartItem, deliveryFee int64) cartTotals {
+func calculateCart(items []cartItem, deliveryFee int64, promo string) cartTotals {
 	result := cartTotals{LineTotals: make([]int64, len(items)), FreeDeliveryFrom: freeDeliveryFrom}
 
 	for index, item := range items {
@@ -38,7 +42,11 @@ func calculateCart(items []cartItem, deliveryFee int64) cartTotals {
 		result.Delivery = deliveryFee
 	}
 
-	result.Total = result.Subtotal + result.Delivery
+	result.PromoApplied = strings.EqualFold(strings.TrimSpace(promo), "GAME5")
+	if result.PromoApplied {
+		result.PromoDiscount = result.Subtotal * 5 / 100
+	}
+	result.Total = result.Subtotal - result.PromoDiscount + result.Delivery
 	result.Progress = min(result.Subtotal, freeDeliveryFrom)
 	result.Remaining = freeDeliveryFrom - result.Progress
 	return result
