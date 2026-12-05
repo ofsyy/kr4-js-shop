@@ -65,3 +65,68 @@ main.section h1 { font-size:clamp(1.8rem,4vw,3.6rem);letter-spacing:-.04em; }
 @media(min-width:992px) and (min-height:720px) {
   .filter-dock { position: sticky; top: 5rem; z-index: 1010; }
 }
+
+/* На телефоне две компактные карточки в ряду. Описание есть в быстром просмотре. */
+@media (max-width: 767.98px) {
+  .row.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .65rem;
+    margin: 0;
+  }
+
+  .row.product-grid > * {
+    width: auto;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .product-grid .product-card__image-wrap {
+    height: clamp(105px, 28vw, 158px);
+    padding: .6rem;
+  }
+
+  .product-grid .product-card__badge {
+    top: .45rem;
+    left: .45rem;
+    font-size: .65rem;
+  }
+
+  .product-grid .favorite-button {
+    top: .35rem;
+    right: .35rem;
+    width: 34px;
+    height: 34px;
+  }
+
+  .product-grid .card-body {
+    padding: .6rem;
+  }
+
+  .product-grid .card-title {
+    margin-bottom: 0;
+    font-size: .8rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+
+  .product-grid .card-text {
+    display: none;
+  }
+
+  .product-grid .product-card__footer {
+    gap: .35rem;
+    padding: .55rem;
+  }
+
+  .product-grid .product-card__price {
+    font-size: .8rem;
+  }
+
+  .product-grid .product-card__footer .btn {
+    min-height: 36px;
+    padding-inline: .5rem;
+    font-size: .72rem;
+  }
+}
