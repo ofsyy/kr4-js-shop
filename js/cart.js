@@ -3,7 +3,6 @@
 // =====================================================
 
 const CART_KEY = 'shopproject-cart';    // ключ, под которым корзина хранится в localStorage
-const FREE_DELIVERY_FROM = 10000;       // бесплатная доставка от этой суммы
 
 // Цена с пробелами между разрядами: 54990 → «54 990 ₽»
 function formatPrice(number) {
@@ -130,6 +129,7 @@ document.addEventListener('click', function (event) {
 // ---------- Страница корзины ----------
 const cartList = document.getElementById('cart-list');
 const deliverySelect = document.getElementById('delivery');
+let cartCalculator;
 
 function quantityButton(item, delta) {
   const button = document.createElement('button');
@@ -144,12 +144,13 @@ function quantityButton(item, delta) {
 
 // Рисуем список товаров из корзины
 function renderCart() {
-  if (!cartList) return; // список есть только на странице корзины
+  if (!cartList || !cartCalculator) return;
 
   const cart = getCart();
+  const totals = cartCalculator(cart, Number(deliverySelect.selectedOptions[0].dataset.price));
   cartList.replaceChildren();
 
-  for (const item of cart) {
+  for (const [index, item] of cart.entries()) {
     const row = document.createElement('div');
     row.className = 'cart-item';
 
@@ -177,7 +178,7 @@ function renderCart() {
 
     const sum = document.createElement('div');
     sum.className = 'cart-item__sum';
-    sum.textContent = formatPrice(item.price * item.qty);
+    sum.textContent = formatPrice(totals.lineTotals[index]);
 
     const remove = document.createElement('button');
     remove.type = 'button';
@@ -194,26 +195,41 @@ function renderCart() {
   }
 
   document.getElementById('cart-empty').classList.toggle('d-none', cart.length > 0);
-  updateSummary();
+  updateSummary(totals);
 }
 
-// Итог: товары + доставка (доставка бесплатна от FREE_DELIVERY_FROM)
-function updateSummary() {
-  const itemsSum = getCart().reduce(function (sum, item) {
-    return sum + item.price * item.qty;
-  }, 0);
+// JavaScript выводит суммы, рассчитанные в Go.
+function updateSummary(totals) {
+  const progress = document.querySelector('.shipping-progress');
+  progress.max = totals.freeDeliveryFrom;
+  progress.value = totals.progress;
+  document.querySelector('#shipping-hint').textContent = totals.remaining === 0
+    ? 'Бесплатная доставка доступна' : 'До бесплатной доставки ' + formatPrice(totals.remaining);
 
-  document.querySelector('.shipping-progress').value = Math.min(itemsSum, FREE_DELIVERY_FROM);
-  document.querySelector('#shipping-hint').textContent = itemsSum >= FREE_DELIVERY_FROM
-    ? 'Бесплатная доставка доступна' : 'До бесплатной доставки ' + formatPrice(FREE_DELIVERY_FROM - itemsSum);
-  let delivery = Number(deliverySelect.selectedOptions[0].dataset.price);
-  if (itemsSum === 0 || itemsSum >= FREE_DELIVERY_FROM) {
-    delivery = 0;
+  document.getElementById('summary-items').textContent = formatPrice(totals.subtotal);
+  document.getElementById('summary-delivery').textContent = totals.delivery === 0 ? 'бесплатно' : formatPrice(totals.delivery);
+  document.getElementById('summary-total').textContent = formatPrice(totals.total);
+}
+
+async function loadCartCalculator() {
+  const orderButton = document.querySelector('button[form="order-form"]');
+  try {
+    const runtime = new Go();
+    const response = await fetch('wasm/cart.wasm?v=1');
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), runtime.importObject);
+    // Go запускает main и регистрирует функцию до перехода в ожидание.
+    void runtime.run(instance);
+    if (typeof window.shopCalculateCart !== 'function') throw new Error('Функция Go недоступна');
+
+    cartCalculator = window.shopCalculateCart;
+    renderCart();
+    if (orderButton) orderButton.disabled = false;
+  } catch (error) {
+    cartCalculator = undefined;
+    document.querySelector('#shipping-hint').textContent = 'Не удалось загрузить расчёт корзины. Обновите страницу.';
+    console.error('Ошибка модуля корзины', error);
   }
-
-  document.getElementById('summary-items').textContent = formatPrice(itemsSum);
-  document.getElementById('summary-delivery').textContent = delivery === 0 ? 'бесплатно' : formatPrice(delivery);
-  document.getElementById('summary-total').textContent = formatPrice(itemsSum + delivery);
 }
 
 if (deliverySelect) {
@@ -223,10 +239,9 @@ if (deliverySelect) {
   } catch {}
   deliverySelect.addEventListener('change', () => {
     try { sessionStorage.setItem('shop-delivery', deliverySelect.value); } catch {}
-    updateSummary();
+    renderCart();
   });
 }
 
 updateCartCount();
-renderCart();
-
+if (cartList) loadCartCalculator();

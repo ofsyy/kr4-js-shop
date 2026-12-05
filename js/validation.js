@@ -7,6 +7,7 @@ document.querySelectorAll('.needs-validation').forEach(function (form) {
     const successAlert = form.querySelector('.form__success');
     const errorAlert = form.querySelector('.form__error');
     // Заказ нельзя оформить с пустой корзиной
+    if (form.id === 'order-form' && !cartCalculator) return;
     const cartIsEmpty = form.id === 'order-form' && getCart().length === 0;
 
     if (form.checkValidity() && !cartIsEmpty) {
