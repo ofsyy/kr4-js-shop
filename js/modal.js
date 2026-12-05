@@ -19,7 +19,7 @@ if (productModal) {
     productModal.querySelector('[data-modal-text]').textContent = product.description;
     productModal.querySelector('[data-modal-price]').textContent = formatPrice(product.price);
     image.src = product.image;
-    image.alt = product.title;
+    image.alt = product.imageAlt;
 
     productModal.querySelector('[data-modal-details]').href = 'product-' + encodeURIComponent(product.id) + '.html';
     modalButton.dataset.addToCart = product.id;

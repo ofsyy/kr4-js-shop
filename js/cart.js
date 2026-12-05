@@ -177,7 +177,7 @@ async function renderCart() {
     const image = document.createElement('img');
     image.className = 'cart-item__image';
     image.src = item.image;
-    image.alt = item.title;
+    image.alt = item.imageAlt;
 
     const info = document.createElement('div');
     info.className = 'cart-item__info';

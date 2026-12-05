@@ -16,7 +16,7 @@ if (!selectedProduct) {
   document.querySelector('[data-product-name]').textContent = selectedProduct.title;
   detail.querySelector('h1').textContent = selectedProduct.title;
   image.src = selectedProduct.image;
-  image.alt = selectedProduct.title;
+  image.alt = selectedProduct.imageAlt;
   detail.querySelector('[data-product-stock]').textContent = stock;
   const badge = detail.querySelector('[data-product-badge]');
   badge.textContent = selectedProduct.badge;

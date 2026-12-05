@@ -17,7 +17,7 @@ if (cardTemplate) {
     Object.assign(card.dataset, { category: product.category, price: product.price, popular: product.popular, name: product.title.toLowerCase() });
     const image = card.querySelector('img');
     image.src = product.image;
-    image.alt = product.title;
+    image.alt = product.imageAlt;
     card.querySelector('.product-card__category').textContent = product.group;
     card.querySelector('.card-text').textContent = product.description;
     const url = 'product-' + encodeURIComponent(product.id) + '.html';

@@ -10,7 +10,8 @@
     "badge": "Хит",
     "title": "Наушники Beyerdynamic DT 1990 Pro",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Чёрные наушники Beyerdynamic DT 1990 Pro с велюровыми амбушюрами и решётками на чашках"
   },
   {
     "id": "keyboard",
@@ -23,7 +24,8 @@
     "badge": "Новинка",
     "title": "Механическая клавиатура 60% с RGB",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Белая компактная клавиатура с радужной подсветкой клавиш, вид сверху"
   },
   {
     "id": "mouse",
@@ -36,7 +38,8 @@
     "badge": "Скидка",
     "title": "Беспроводная игровая мышь",
     "isAvailable": true,
-    "oldPrice": 12990
+    "oldPrice": 12990,
+    "imageAlt": "Фиолетовая игровая мышь с прорезями в корпусе и чёрным колёсиком прокрутки"
   },
   {
     "id": "microphone",
@@ -49,7 +52,8 @@
     "badge": "",
     "title": "USB-микрофон Blue Yeti",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Чёрный микрофон Blue Yeti на настольной подставке с регулятором громкости спереди"
   },
   {
     "id": "monitor",
@@ -62,7 +66,8 @@
     "badge": "Хит",
     "title": "Игровой монитор ASUS ROG",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Монитор ASUS ROG на V-образной подставке с игровым персонажем и логотипом ROG на экране"
   },
   {
     "id": "webcam",
@@ -75,7 +80,8 @@
     "badge": "",
     "title": "Веб-камера Logitech 4K",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Чёрная веб-камера Logitech 4K с объективом по центру и креплением под корпусом"
   },
   {
     "id": "dualsense",
@@ -88,7 +94,8 @@
     "badge": "Новинка",
     "title": "Геймпад PS5 DualSense",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Бело-чёрный геймпад PS5 DualSense с двумя стиками, сенсорной панелью и кнопками PlayStation"
   },
   {
     "id": "kingston-xs1000r",
@@ -101,6 +108,7 @@
     "badge": "Новинка",
     "title": "Внешний SSD Kingston XS1000R 1 ТБ",
     "isAvailable": true,
-    "oldPrice": 0
+    "oldPrice": 0,
+    "imageAlt": "Красный внешний SSD Kingston XS1000R с закруглёнными углами и белым логотипом"
   }
 ]

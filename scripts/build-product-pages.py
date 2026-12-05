@@ -10,7 +10,7 @@ products = json.loads((root / "data/products.json").read_text())
 template = (root / "product.html").read_text()
 template = re.sub(r'<section class="box h-auto mb-5" id="product-missing" hidden>.*?</section>\s*', '', template, flags=re.S)
 template = template.replace('id="product-detail" hidden', 'id="product-detail"')
-template = re.sub(r'  <script defer src="js/product.js"></script>\n', '', template)
+template = re.sub(r'  <script defer src="js/product.js(?:\?v=[^"]+)?"></script>\n', '', template)
 urls = [base_url + page for page in ("", "catalog.html", "about.html", "contacts.html")]
 
 for product in products:
@@ -20,6 +20,7 @@ for product in products:
     title = html.escape(product["title"])
     description = html.escape(product["description"])
     image = html.escape(product["image"])
+    image_alt = html.escape(product["imageAlt"])
     price = f'{product["price"]:,}'.replace(",", " ") + " ₽"
     stock = "В наличии" if product["isAvailable"] else "Под заказ"
     badge = html.escape(product["badge"])
@@ -43,14 +44,14 @@ for product in products:
   <meta property="og:description" content="{description}">
   <meta property="og:url" content="{url}">
   <meta property="og:image" content="{base_url}{image}">
-  <meta property="og:image:alt" content="{title}">
+  <meta property="og:image:alt" content="{image_alt}">
   <script type="application/ld+json">
 {metadata}
   </script>'''
     page = re.sub(r'  <title>.*?\n  <meta name="description"[^>]+>(?:\n  <meta name="robots"[^>]+>)?', lambda _: head, template, count=1, flags=re.S)
     page = page.replace('data-product-name>Товар', f'data-product-name>{title}', 1)
     page = re.sub(r'(<h1 class="section__title mb-3">).*?(</h1>)', lambda m: m[1]+title+m[2], page, count=1)
-    page = page.replace('src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro"', f'src="{image}" alt="{title}"', 1)
+    page = re.sub(r'src="images/headphones.jpg" alt="[^"]*"', lambda _: f'src="{image}" alt="{image_alt}"', page, count=1)
     page = page.replace('data-product-badge>Хит', f'data-product-badge{"" if badge else " hidden"}>{badge}', 1)
     page = page.replace('data-product-stock>В наличии', f'data-product-stock>{stock}', 1)
     page = page.replace('data-product-price>54 990 ₽', f'data-product-price>{price}', 1)
