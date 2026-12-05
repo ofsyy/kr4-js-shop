@@ -5,7 +5,7 @@ body { background-image:linear-gradient(145deg,transparent 74%,#b8995810); }
 .theme-button { width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--color-card);color:var(--color-accent);font-size:1.35rem;line-height:1; }
 .navbar-brand { margin-right:1rem; }
 .hero { padding-block:clamp(42px,6vw,90px); }
-.hero__title { font-size:clamp(3rem,6.6vw,6rem);line-height:.98;letter-spacing:-.055em; }
+.hero__title { font-size:clamp(2.15rem,4.4vw,3.85rem);line-height:.98;letter-spacing:-.055em; }
 .hero__grid { grid-template-columns:2fr 1fr;grid-template-rows:repeat(3, minmax(92px,1fr));gap:10px; }
 .hero__tile { height:100%;min-height:0;padding:10px;border:none;background:var(--surface-image); }
 .hero__tile:nth-child(even) { translate:none; }
@@ -43,3 +43,25 @@ main.section h1 { font-size:clamp(1.8rem,4vw,3.6rem);letter-spacing:-.04em; }
 .favorite-button{position:absolute;right:.8rem;top:.8rem;border-radius:50%;width:40px;height:40px;background:#fff;color:#49341b;border:1px solid #bdad95;font-size:1.4rem;line-height:1}
 .favorite-button[aria-pressed=true]{background:#422e16;color:#f6dba4}
 .shipping-progress{accent-color:var(--color-accent);width:100%;height:8px}
+
+.header .navbar-nav .nav-link { font-weight: 700; }
+.hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: 1.25rem; }
+.contacts-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,225px),1fr)); }
+.filter-toolbar { display: grid; gap: .5rem 1rem; align-items: end; padding: .8rem 1rem; font-size: .9rem; }
+.filter-toolbar .form-label { margin-bottom: .15rem; }
+.filter-toolbar h2 { padding-bottom: .3rem; }
+.filter-toolbar h2 { grid-column: 1/-1; margin: 0 !important; }
+.filter-toolbar :is(.input-group,.form-range,.form-select,.form-check) { margin-bottom: 0 !important; }
+.category-choices,.filter-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.filter-actions label { margin: 0 !important; }
+.filter-actions button { width: auto !important; }
+@media(min-width:992px) {
+  .filter-toolbar { grid-template-columns: auto 1.2fr 1fr 1fr; }
+  .filter-toolbar h2 { grid-column: auto; align-self: center; border: 0; padding: 0; font-size: 1rem; }
+  .filter-toolbar :is(.form-control,.form-select,.input-group-text) { padding-block: .3rem; font-size: .9rem; }
+  .category-choices { grid-column: span 3; }
+  .filter-actions { justify-content: flex-end; }
+}
+@media(min-width:992px) and (min-height:720px) {
+  .filter-dock { position: sticky; top: 5rem; z-index: 1010; }
+}

@@ -63,17 +63,6 @@
 
       <div class="row g-4">
         <div class="col-12 col-lg-8">
-          <!-- Товары в корзине: список рисует main.js из localStorage -->
-          <div class="box h-auto mb-4">
-            <h2 class="h5 mb-3">Товары</h2>
-            <div id="cart-list"></div>
-            <div class="text-center py-4 d-none" id="cart-empty">
-              <i class="bi bi-bag fs-1"></i>
-              <p class="mt-2">Корзина пуста</p>
-              <a class="btn btn--gold rounded-pill" href="catalog.html">Перейти в каталог</a>
-            </div>
-          </div>
-
           <!-- Форма заказа -->
           <form class="box h-auto needs-validation" id="order-form" novalidate>
             <h2 class="h5 mb-4">Данные для доставки</h2>
@@ -138,6 +127,19 @@
               <div class="alert alert-success mt-4 mb-0 d-none form__success" role="alert">Заказ оформлен! Мы позвоним, чтобы подтвердить доставку.</div>
               <div class="alert alert-danger mt-4 mb-0 d-none form__error" role="alert">Заполните поля, отмеченные красным, и добавьте товары в корзину.</div>
           </form>
+<div class="mt-4">
+          <!-- Товары в корзине: список рисует main.js из localStorage -->
+          <div class="box h-auto mb-4">
+            <h2 class="h5 mb-3">Товары</h2>
+            <div id="cart-list"></div>
+            <div class="text-center py-4 d-none" id="cart-empty">
+              <i class="bi bi-bag fs-1"></i>
+              <p class="mt-2">Корзина пуста</p>
+              <a class="btn btn--gold rounded-pill" href="catalog.html">Перейти в каталог</a>
+            </div>
+          </div>
+
+</div>
         </div>
 
         <!-- Итог заказа -->

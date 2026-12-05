@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Карточка товара «Наушники» учебного интернет-магазина.">
+  <title>Наушники — Учебный интернет-магазин</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <a class="skip" href="#main-content">К содержимому</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html">Главная</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="catalog.html">Каталог</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link site-nav__link--active" href="product.html">Товар</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="order.html">Заявка</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="contacts.html">Контакты</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#advantages">Преимущества</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#popular">Популярные товары</a>
+          </li>
+          <li class="site-nav__item">
+            <a class="site-nav__link" href="index.html#contacts">Обратная связь</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumbs" aria-label="Хлебные крошки">
+      <a class="breadcrumbs__link" href="index.html">Главная</a>
+      <a class="breadcrumbs__link" href="catalog.html">Каталог</a>
+      <span class="breadcrumbs__current">Наушники</span>
+    </nav>
+
+    <article class="section product">
+      <h1 class="section__title">Наушники</h1>
+      <img
+        class="product__image"
+        src="images/headphones.jpg" srcset="images/headphones-small.jpg 240w, images/headphones.jpg 500w" sizes="(max-width: 560px) 90vw, 300px"
+        alt="Наушники"
+        width="300"
+        height="300"
+      >
+      <p class="product__description">Крутые наушники.</p>
+      <p class="product__price">54 990 ₽</p>
+      <a class="button button--primary" href="order.html">Оформить заявку</a>
+    </article>
+
+    <section class="section">
+      <h2 class="section__title">Характеристики</h2>
+      <table class="product-table">
+        <caption>Характеристики товара</caption>
+        <thead>
+          <tr>
+            <th>Параметр</th>
+            <th>Значение</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Категория</td>
+            <td>Наушники</td>
+          </tr>
+          <tr>
+            <td>Цена</td>
+            <td>54 990 ₽</td>
+          </tr>
+          <tr>
+            <td>Наличие</td>
+            <td>В наличии</td>
+          </tr>
+          <tr>
+            <td>Тип</td>
+            <td>Полноразмерные, закрытые</td>
+          </tr>
+          <tr>
+            <td>Подключение</td>
+            <td>Проводное, кабель 3,5 мм</td>
+          </tr>
+          <tr>
+            <td>Длина кабеля</td>
+            <td>3 м</td>
+          </tr>
+          <tr>
+            <td>Цвет</td>
+            <td>Чёрный</td>
+          </tr>
+          <tr>
+            <td>Гарантия</td>
+            <td>12 месяцев</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Учебный проект. Все права защищены.</p>
+    <p>Дисциплина: Фронтенд и бэкенд разработка</p>
+  </footer>
+
+  <a class="to-top" href="#" aria-label="Наверх">↑</a>
+</body>
+</html>

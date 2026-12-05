@@ -59,8 +59,7 @@
           <span class="hero__eyebrow mb-3">Игровая периферия</span>
           <h1 class="hero__title mb-4">Собери свой<br><span class="accent-text">сетап</span></h1>
           <p class="hero__text mb-4">Наушники, микрофоны, клавиатуры и мониторы с гарантией 12 месяцев. Доставим по Москве за 1 день.</p>
-          <a class="btn btn--gold btn-lg rounded-pill me-2 mb-2" href="catalog.html">Перейти в каталог</a>
-          <a class="btn btn--outline btn-lg rounded-pill mb-2" href="#popular">Хиты продаж</a>
+
           <p class="trust mt-3 mb-0"><i class="bi bi-check-lg"></i> Гарантия 12 месяцев <i class="bi bi-check-lg ms-2"></i> Возврат 14 дней <i class="bi bi-check-lg ms-2"></i> Оплата при получении</p>
         </div>
         <div class="col-12 col-lg-6">
@@ -73,6 +72,10 @@
               <span class="h3 fw-bold mb-1">−23%</span>
               <span>на игровую мышь</span>
             </a>
+          </div>
+          <div class="hero-actions">
+          <a class="btn btn--gold btn-lg rounded-pill me-2 mb-2" href="catalog.html">Перейти в каталог</a>
+          <a class="btn btn--outline btn-lg rounded-pill mb-2" href="#popular">Хиты продаж</a>
           </div>
         </div>
       </div>
@@ -89,38 +92,8 @@
       </div>
     </section>
 
-    <!-- Преимущества (CSS Grid) -->
-    <section class="section">
-      <div class="container">
-        <span class="section__label">Почему мы</span>
-        <h2 class="section__title">Покупать у нас удобно</h2>
-        <div class="features">
-          <div class="feature">
-            <i class="bi bi-truck feature__icon"></i>
-            <h3 class="feature__title">Доставка за 1 день</h3>
-            <p class="feature__text">По Москве привезём завтра, по России — за 2–5 дней.</p>
-          </div>
-          <div class="feature">
-            <i class="bi bi-shield-check feature__icon"></i>
-            <h3 class="feature__title">Гарантия 12 месяцев</h3>
-            <p class="feature__text">Отремонтируем или заменим, если что-то сломается.</p>
-          </div>
-          <div class="feature">
-            <i class="bi bi-arrow-counterclockwise feature__icon"></i>
-            <h3 class="feature__title">Возврат 14 дней</h3>
-            <p class="feature__text">Не подошло — вернём деньги без лишних вопросов.</p>
-          </div>
-          <div class="feature">
-            <i class="bi bi-credit-card feature__icon"></i>
-            <h3 class="feature__title">Удобная оплата</h3>
-            <p class="feature__text">Картой, по СБП или при получении.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
     <!-- Категории -->
-    <section class="section pt-0">
+    <section class="section">
       <div class="container">
         <span class="section__label">Каталог</span>
         <h2 class="section__title">Категории</h2>
@@ -142,6 +115,43 @@
               <div><h3 class="category-card__title">Видео</h3><p class="category-card__text">Мониторы и камеры</p></div>
               <i class="bi bi-display category-card__icon"></i>
             </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Отзывы (компонент carousel) -->
+    <section class="section pt-0">
+      <div class="container">
+        <h2 class="section__title text-center">Отзывы покупателей</h2>
+        <div id="reviews" class="carousel slide">
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#reviews" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Отзыв 1"></button>
+            <button type="button" data-bs-target="#reviews" data-bs-slide-to="1" aria-label="Отзыв 2"></button>
+            <button type="button" data-bs-target="#reviews" data-bs-slide-to="2" aria-label="Отзыв 3"></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <div class="review">
+                <p class="review__stars mb-3">★★★★★</p>
+                <p class="review__text">«Звук отличный, сидят удобно даже после нескольких часов. Доставили на следующий день.»</p>
+                <p class="review__author">Мария · Наушники Beyerdynamic</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="review">
+                <p class="review__stars mb-3">★★★★★</p>
+                <p class="review__text">«Клавиатура удобная, подсветка красивая. Компактная — на столе стало больше места.»</p>
+                <p class="review__author">Дмитрий · Механическая клавиатура</p>
+              </div>
+            </div>
+            <div class="carousel-item">
+              <div class="review">
+                <p class="review__stars mb-3">★★★★★</p>
+                <p class="review__text">«Мышь очень лёгкая, взял со скидкой. Консультант помог выбрать по размеру руки.»</p>
+                <p class="review__author">Алексей · Игровая мышь</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -223,38 +233,31 @@
       </div>
     </section>
 
-    <!-- Отзывы (компонент carousel) -->
-    <section class="section pt-0">
+    <!-- Преимущества (CSS Grid) -->
+    <section class="section">
       <div class="container">
-        <h2 class="section__title text-center">Отзывы покупателей</h2>
-        <div id="reviews" class="carousel slide">
-          <div class="carousel-indicators">
-            <button type="button" data-bs-target="#reviews" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Отзыв 1"></button>
-            <button type="button" data-bs-target="#reviews" data-bs-slide-to="1" aria-label="Отзыв 2"></button>
-            <button type="button" data-bs-target="#reviews" data-bs-slide-to="2" aria-label="Отзыв 3"></button>
+        <span class="section__label">Почему мы</span>
+        <h2 class="section__title">Покупать у нас удобно</h2>
+        <div class="features">
+          <div class="feature">
+            <i class="bi bi-truck feature__icon"></i>
+            <h3 class="feature__title">Доставка за 1 день</h3>
+            <p class="feature__text">По Москве привезём завтра, по России — за 2–5 дней.</p>
           </div>
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <div class="review">
-                <p class="review__stars mb-3">★★★★★</p>
-                <p class="review__text">«Звук отличный, сидят удобно даже после нескольких часов. Доставили на следующий день.»</p>
-                <p class="review__author">Мария · Наушники Beyerdynamic</p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <div class="review">
-                <p class="review__stars mb-3">★★★★★</p>
-                <p class="review__text">«Клавиатура удобная, подсветка красивая. Компактная — на столе стало больше места.»</p>
-                <p class="review__author">Дмитрий · Механическая клавиатура</p>
-              </div>
-            </div>
-            <div class="carousel-item">
-              <div class="review">
-                <p class="review__stars mb-3">★★★★★</p>
-                <p class="review__text">«Мышь очень лёгкая, взял со скидкой. Консультант помог выбрать по размеру руки.»</p>
-                <p class="review__author">Алексей · Игровая мышь</p>
-              </div>
-            </div>
+          <div class="feature">
+            <i class="bi bi-shield-check feature__icon"></i>
+            <h3 class="feature__title">Гарантия 12 месяцев</h3>
+            <p class="feature__text">Отремонтируем или заменим, если что-то сломается.</p>
+          </div>
+          <div class="feature">
+            <i class="bi bi-arrow-counterclockwise feature__icon"></i>
+            <h3 class="feature__title">Возврат 14 дней</h3>
+            <p class="feature__text">Не подошло — вернём деньги без лишних вопросов.</p>
+          </div>
+          <div class="feature">
+            <i class="bi bi-credit-card feature__icon"></i>
+            <h3 class="feature__title">Удобная оплата</h3>
+            <p class="feature__text">Картой, по СБП или при получении.</p>
           </div>
         </div>
       </div>
