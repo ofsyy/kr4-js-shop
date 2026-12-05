@@ -9,7 +9,8 @@ const products = [
     "description": "Открытые студийные наушники с точным и детальным звуком.",
     "badge": "Хит",
     "title": "Наушники Beyerdynamic DT 1990 Pro",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
     "id": "keyboard",
@@ -21,7 +22,8 @@ const products = [
     "description": "Компактная клавиатура с яркой подсветкой и быстрыми переключателями.",
     "badge": "Новинка",
     "title": "Механическая клавиатура 60% с RGB",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
     "id": "mouse",
@@ -33,7 +35,8 @@ const products = [
     "description": "Лёгкая мышь с сотовым корпусом и точным сенсором.",
     "badge": "Скидка",
     "title": "Беспроводная игровая мышь",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 12990
   },
   {
     "id": "microphone",
@@ -45,7 +48,8 @@ const products = [
     "description": "Микрофон для стримов, подкастов и звонков. Подключается по USB.",
     "badge": "",
     "title": "USB-микрофон Blue Yeti",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
     "id": "monitor",
@@ -57,7 +61,8 @@ const products = [
     "description": "Монитор с высокой частотой обновления для динамичных игр.",
     "badge": "Хит",
     "title": "Игровой монитор ASUS ROG",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
     "id": "webcam",
@@ -69,30 +74,33 @@ const products = [
     "description": "Камера с разрешением 4K для стримов и видеозвонков.",
     "badge": "",
     "title": "Веб-камера Logitech 4K",
-    "isAvailable": true
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
-    "id": "xbox-controller",
+    "id": "dualsense",
     "category": "periphery",
     "group": "Периферия",
-    "price": 4490,
+    "price": 6990,
     "popular": 0,
-    "image": "images/xbox-controller.jpg",
-    "description": "Беспроводной контроллер для Xbox 360 с двумя стиками и виброоткликом.",
+    "image": "images/dualsense.png",
+    "description": "Беспроводной геймпад для PlayStation 5 с тактильной отдачей и адаптивными курками.",
     "badge": "Новинка",
-    "title": "Беспроводной геймпад Xbox 360",
-    "isAvailable": true
+    "title": "Геймпад PS5 DualSense",
+    "isAvailable": true,
+    "oldPrice": 0
   },
   {
-    "id": "usb-hub",
+    "id": "kingston-xs1000r",
     "category": "periphery",
     "group": "Периферия",
-    "price": 1990,
+    "price": 8990,
     "popular": 0,
-    "image": "images/usb-hub.jpg",
-    "description": "Четыре USB-порта для клавиатуры, мыши и других аксессуаров.",
+    "image": "images/kingston-xs1000r.png",
+    "description": "Красный внешний SSD на 1 ТБ с подключением USB 3.2 Gen 2.",
     "badge": "Новинка",
-    "title": "USB-концентратор Gembird на 4 порта",
-    "isAvailable": true
+    "title": "Внешний SSD Kingston XS1000R 1 ТБ",
+    "isAvailable": true,
+    "oldPrice": 0
   }
 ];

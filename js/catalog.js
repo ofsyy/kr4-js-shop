@@ -25,10 +25,10 @@ if (cardTemplate) {
     else title.textContent = product.title;
     const price = card.querySelector('.product-card__price');
     price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
-    if (product.id === 'mouse') {
+    if (product.oldPrice > product.price) {
       const old = document.createElement('del');
       old.className = 'product-card__old-price';
-      old.textContent = '12 990 ₽';
+      old.textContent = formatPrice(product.oldPrice);
       price.prepend(old);
     }
     const badge = card.querySelector('.badge');
@@ -39,11 +39,11 @@ if (cardTemplate) {
   }
   document.addEventListener('DOMContentLoaded', () => {
     const mouse = products.find(product => product.id === 'mouse');
-    const percent = (12990 - mouse.price) / 12990 * 100;
-    const discount = calculateDiscount(12990, percent);
+    const percent = (mouse.oldPrice - mouse.price) / mouse.oldPrice * 100;
+    const discount = calculateDiscount(mouse.oldPrice, percent);
     document.querySelector('.js-message').textContent = 'Данные взяты из массива товаров.';
     document.querySelector('.product-output').textContent = createProductSummary(mouse) + '. Экономия ' + formatPrice(discount);
-    console.info(mouse, { discount, finalPrice: calculateFinalPrice(12990, percent), summary: createProductSummary(mouse) });
+    console.info(mouse, { discount, finalPrice: calculateFinalPrice(mouse.oldPrice, percent), summary: createProductSummary(mouse) });
   });
 }
 

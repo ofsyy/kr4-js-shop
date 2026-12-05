@@ -2,6 +2,7 @@
 // Скрипты интернет-магазина ShopProject
 // =====================================================
 
+const MAX_CART_QTY = 9999;
 const CART_KEY = 'shopproject-cart';    // ключ, под которым корзина хранится в localStorage
 
 // Цена с пробелами между разрядами: 54990 → «54 990 ₽»
@@ -17,7 +18,7 @@ function getCart() {
     if (!Array.isArray(saved)) return [];
     return saved.flatMap(item => {
       const product = products.find(p => p.id === item?.id);
-      return product && Number.isSafeInteger(item.qty) && item.qty > 0 ? [{ ...product, qty: item.qty }] : [];
+      return product && Number.isSafeInteger(item.qty) && item.qty > 0 ? [{ ...product, qty: Math.min(item.qty, MAX_CART_QTY) }] : [];
     });
   } catch (error) {
     return []; // если хранилище недоступно, считаем корзину пустой
@@ -52,7 +53,7 @@ function addToCart(product, qty) {
   });
 
   if (item) {
-    item.qty += qty; // товар уже есть — увеличиваем количество
+    item.qty = Math.min(item.qty + qty, MAX_CART_QTY); // товар уже есть — увеличиваем количество
   } else {
     cart.push({ id: product.id, qty });
   }
@@ -65,7 +66,7 @@ function changeQty(id, delta) {
   const cart = getCart();
   cart.forEach(function (item) {
     if (item.id === id) {
-      item.qty += delta;
+      item.qty = Math.min(item.qty + delta, MAX_CART_QTY);
     }
   });
   // товары с количеством 0 удаляем из корзины
@@ -130,6 +131,9 @@ document.addEventListener('click', function (event) {
 const cartList = document.getElementById('cart-list');
 const deliverySelect = document.getElementById('delivery');
 let cartCalculator;
+let cartReady = false;
+let cartRenderVersion = 0;
+const orderButton = document.querySelector('button[form="order-form"]');
 
 function quantityButton(item, delta) {
   const button = document.createElement('button');
@@ -143,11 +147,23 @@ function quantityButton(item, delta) {
 }
 
 // Рисуем список товаров из корзины
-function renderCart() {
+async function renderCart() {
   if (!cartList || !cartCalculator) return;
 
+  const version = ++cartRenderVersion;
   const cart = getCart();
-  const totals = cartCalculator(cart, Number(deliverySelect.selectedOptions[0].dataset.price));
+  cartReady = false;
+  if (orderButton) orderButton.disabled = true;
+
+  let totals;
+  try {
+    totals = await cartCalculator(cart, deliverySelect.value);
+  } catch (error) {
+    if (version === cartRenderVersion) showCartError(error);
+    return;
+  }
+  if (version !== cartRenderVersion) return;
+
   cartList.replaceChildren();
 
   for (const [index, item] of cart.entries()) {
@@ -196,9 +212,11 @@ function renderCart() {
 
   document.getElementById('cart-empty').classList.toggle('d-none', cart.length > 0);
   updateSummary(totals);
+  cartReady = true;
+  if (orderButton) orderButton.disabled = false;
 }
 
-// JavaScript выводит суммы, рассчитанные в Go.
+// JavaScript выводит результат, который вернул Go.
 function updateSummary(totals) {
   const progress = document.querySelector('.shipping-progress');
   progress.max = totals.freeDeliveryFrom;
@@ -209,26 +227,56 @@ function updateSummary(totals) {
   document.getElementById('summary-items').textContent = formatPrice(totals.subtotal);
   document.getElementById('summary-delivery').textContent = totals.delivery === 0 ? 'бесплатно' : formatPrice(totals.delivery);
   document.getElementById('summary-total').textContent = formatPrice(totals.total);
+  document.getElementById('summary-discount').textContent = formatPrice(totals.discount);
+  document.getElementById('discount-row').classList.toggle('d-none', totals.discount === 0);
 }
 
-async function loadCartCalculator() {
-  const orderButton = document.querySelector('button[form="order-form"]');
-  try {
-    const runtime = new Go();
-    const response = await fetch('wasm/cart.wasm?v=1');
-    if (!response.ok) throw new Error('HTTP ' + response.status);
-    const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), runtime.importObject);
-    // Go запускает main и регистрирует функцию до перехода в ожидание.
-    void runtime.run(instance);
-    if (typeof window.shopCalculateCart !== 'function') throw new Error('Функция Go недоступна');
+async function calculateOnServer(cart, delivery) {
+  const items = cart.map(({ id, qty }) => ({ id, qty }));
+  const response = await fetch('/api/cart', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ items, delivery })
+  });
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  return response.json();
+}
 
-    cartCalculator = window.shopCalculateCart;
-    renderCart();
-    if (orderButton) orderButton.disabled = false;
+async function startWasm() {
+  // GitHub Pages раздаёт статические файлы. Здесь те же формулы Go работают через WASM.
+  const script = document.createElement('script');
+  script.src = 'vendor/wasm_exec.js';
+  await new Promise((resolve, reject) => {
+    script.addEventListener('load', resolve);
+    script.addEventListener('error', reject);
+    document.head.append(script);
+  });
+  const runtime = new Go();
+  const response = await fetch('wasm/cart.wasm?v=2');
+  if (!response.ok) throw new Error('HTTP ' + response.status);
+  const { instance } = await WebAssembly.instantiate(await response.arrayBuffer(), runtime.importObject);
+  void runtime.run(instance);
+  if (typeof window.shopCalculateCart !== 'function') throw new Error('Функция Go недоступна');
+  return window.shopCalculateCart;
+}
+
+function showCartError(error) {
+  document.querySelector('#shipping-hint').textContent = 'Не удалось рассчитать корзину. Обновите страницу.';
+  for (const id of ['summary-items', 'summary-delivery', 'summary-total']) {
+    document.getElementById(id).textContent = '—';
+  }
+  document.getElementById('discount-row').classList.add('d-none');
+  console.error('Ошибка расчёта корзины', error);
+}
+
+async function startCart() {
+  try {
+    cartCalculator = location.hostname.endsWith('.github.io')
+      ? await startWasm()
+      : calculateOnServer;
+    await renderCart();
   } catch (error) {
-    cartCalculator = undefined;
-    document.querySelector('#shipping-hint').textContent = 'Не удалось загрузить расчёт корзины. Обновите страницу.';
-    console.error('Ошибка модуля корзины', error);
+    showCartError(error);
   }
 }
 
@@ -244,4 +292,4 @@ if (deliverySelect) {
 }
 
 updateCartCount();
-if (cartList) loadCartCalculator();
+if (cartList) startCart();

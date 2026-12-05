@@ -89,9 +89,9 @@
                 <label for="delivery" class="form-label">Доставка *</label>
                 <!-- Стоимость доставки хранится в data-price -->
                 <select class="form-select" id="delivery" required>
-                  <option value="courier" data-price="500">Курьер по Москве — 500 ₽</option>
-                  <option value="pickup" data-price="0">Самовывоз — бесплатно</option>
-                  <option value="post" data-price="350">Почта по России — 350 ₽</option>
+                  <option value="courier">Курьер по Москве — 500 ₽</option>
+                  <option value="pickup">Самовывоз — бесплатно</option>
+                  <option value="post">Почта по России — 350 ₽</option>
                 </select>
               </div>
               <div class="col-12">
@@ -149,6 +149,7 @@
             <div class="summary__row"><span>Товары</span><span id="summary-items">—</span></div>
             <div class="summary__row"><span>Доставка</span><span id="summary-delivery">—</span></div>
             <progress class="shipping-progress" max="10000" value="0" aria-label="До бесплатной доставки"></progress><p class="trust mb-0" id="shipping-hint" aria-live="polite">Загружаем расчёт корзины…</p>
+            <div class="summary__row d-none" id="discount-row"><span>Экономия на товарах</span><span id="summary-discount"></span></div>
             <div class="summary__total"><span>Итого</span><span class="summary__price" id="summary-total">—</span></div>
             <button type="submit" form="order-form" disabled class="btn btn--gold btn-lg rounded-pill w-100 mt-4">Оформить заказ</button>
           </div>
@@ -202,12 +203,11 @@
   <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
 
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script defer src="js/data.js?v=4"></script>
-  <script defer src="vendor/wasm_exec.js?v=1"></script>
-  <script defer src="js/cart.js?v=5"></script>
+  <script defer src="js/data.js?v=5"></script>
+  <script defer src="js/cart.js?v=6"></script>
   <script defer src="js/modal.js?v=4"></script>
-  <script defer src="js/validation.js?v=2"></script>
-  <script defer src="js/catalog.js?v=4"></script>
+  <script defer src="js/validation.js?v=3"></script>
+  <script defer src="js/catalog.js?v=5"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

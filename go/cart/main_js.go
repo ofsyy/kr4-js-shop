@@ -2,7 +2,7 @@ package main
 
 import "syscall/js"
 
-// На входе массив товаров с числовой ценой и количеством, а также тариф доставки.
+// На входе массив товаров с числовой ценой и количеством, а также способ доставки.
 func calculateForBrowser(_ js.Value, args []js.Value) any {
 	input := args[0]
 	items := make([]cartItem, input.Length())
@@ -11,22 +11,24 @@ func calculateForBrowser(_ js.Value, args []js.Value) any {
 		items[index] = cartItem{
 			price:    int64(item.Get("price").Float()),
 			quantity: int64(item.Get("qty").Float()),
+			oldPrice: int64(item.Get("oldPrice").Float()),
 		}
 	}
 
-	result := calculateCart(items, int64(args[1].Float()))
-	lineTotals := make([]any, len(result.lineTotals))
-	for index, price := range result.lineTotals {
+	result := calculateCart(items, deliveryFees[args[1].String()])
+	lineTotals := make([]any, len(result.LineTotals))
+	for index, price := range result.LineTotals {
 		lineTotals[index] = price
 	}
 
 	return map[string]any{
 		"lineTotals":       lineTotals,
-		"subtotal":         result.subtotal,
-		"delivery":         result.delivery,
-		"total":            result.total,
-		"progress":         result.progress,
-		"remaining":        result.remaining,
+		"subtotal":         result.Subtotal,
+		"discount":         result.Discount,
+		"delivery":         result.Delivery,
+		"total":            result.Total,
+		"progress":         result.Progress,
+		"remaining":        result.Remaining,
 		"freeDeliveryFrom": freeDeliveryFrom,
 	}
 }
