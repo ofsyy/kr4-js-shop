@@ -5,24 +5,24 @@ function calculateFinalPrice(price, discountPercent) {
   return price - calculateDiscount(price, discountPercent);
 }
 function getProductStatus(product) {
-  return product.available ? 'В наличии' : 'Под заказ';
+  return product.isAvailable ? 'В наличии' : 'Под заказ';
 }
 function createProductSummary(product) {
-  return product.name + ' · ' + formatPrice(product.price) + ' · ' + getProductStatus(product);
+  return product.title + ' · ' + formatPrice(product.price) + ' · ' + getProductStatus(product);
 }
 const cardTemplate = document.querySelector('#card-template');
 if (cardTemplate) {
   for (const product of products) {
     const card = cardTemplate.content.firstElementChild.cloneNode(true);
-    Object.assign(card.dataset, { category: product.category, price: product.price, popular: product.popular, name: product.name.toLowerCase() });
+    Object.assign(card.dataset, { category: product.category, price: product.price, popular: product.popular, name: product.title.toLowerCase() });
     const image = card.querySelector('img');
     image.src = product.image;
-    image.alt = product.name;
+    image.alt = product.title;
     card.querySelector('.product-card__category').textContent = product.group;
     card.querySelector('.card-text').textContent = product.description;
     const title = card.querySelector('.card-title');
-    if (product.id === 'headphones') title.firstElementChild.textContent = product.name;
-    else title.textContent = product.name;
+    if (product.id === 'headphones') title.firstElementChild.textContent = product.title;
+    else title.textContent = product.title;
     const price = card.querySelector('.product-card__price');
     price.textContent = product.price.toLocaleString('ru-RU') + ' ₽';
     if (product.id === 'mouse') {
@@ -34,13 +34,14 @@ if (cardTemplate) {
     const badge = card.querySelector('.badge');
     badge.textContent = product.badge;
     badge.hidden = !product.badge;
-    Object.assign(card.querySelector('[data-add-to-cart]').dataset, { addToCart: product.id, name: product.name, price: product.price, image: product.image });
+    card.querySelector('[data-add-to-cart]').dataset.addToCart = product.id;
     document.querySelector('#product-list').append(card);
   }
   document.addEventListener('DOMContentLoaded', () => {
     const mouse = products.find(product => product.id === 'mouse');
     const percent = (12990 - mouse.price) / 12990 * 100;
     const discount = calculateDiscount(12990, percent);
+    document.querySelector('.js-message').textContent = 'Данные взяты из массива товаров.';
     document.querySelector('.product-output').textContent = createProductSummary(mouse) + '. Экономия ' + formatPrice(discount);
     console.info(mouse, { discount, finalPrice: calculateFinalPrice(12990, percent), summary: createProductSummary(mouse) });
   });
@@ -91,7 +92,10 @@ if (filter) {
     categoryFromLink.checked = true;
   }
 
-  filter.addEventListener('input', applyFilter);
+  filter.elements.search.addEventListener('input', applyFilter);
+  filter.elements.price.addEventListener('input', applyFilter);
+  filter.elements.sort.addEventListener('change', applyFilter);
+  filter.querySelector('.category-choices').addEventListener('change', applyFilter);
   // Событие reset срабатывает до сброса полей, поэтому ждём следующий шаг
   filter.addEventListener('reset', function () {
     setTimeout(applyFilter);
@@ -121,7 +125,7 @@ if (cardTemplate) {
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'btn btn--outline rounded-pill mb-2 me-2';
-      button.textContent = product.name;
+      button.textContent = product.title;
       button.addEventListener('click', () => {
         const card = productList.querySelector('[data-add-to-cart="' + id + '"]').closest('.product-card');
         bootstrap.Modal.getOrCreateInstance(productModal).show(card.querySelector('[data-bs-toggle="modal"]'));
@@ -153,7 +157,8 @@ if (cardTemplate) {
   }
   onlyFavorites.addEventListener('change',applyFilter);
   productModal.addEventListener('show.bs.modal', event => {
-    const id = event.relatedTarget.closest('.product-card').querySelector('[data-add-to-cart]').dataset.addToCart;
+    const id = event.relatedTarget?.closest('.product-card')?.querySelector('[data-add-to-cart]')?.dataset.addToCart;
+    if (!id) return;
     writeIds('shopproject-recent',[id,...readIds('shopproject-recent').filter(item => item !== id)].slice(0,3));
     showRecent();
   });

@@ -5,11 +5,11 @@
     "group": "Аудио",
     "price": 54990,
     "popular": 6,
-    "name": "Наушники Beyerdynamic DT 1990 Pro",
     "image": "images/headphones.jpg",
     "description": "Открытые студийные наушники с точным и детальным звуком.",
     "badge": "Хит",
-    "available": true
+    "title": "Наушники Beyerdynamic DT 1990 Pro",
+    "isAvailable": true
   },
   {
     "id": "keyboard",
@@ -17,11 +17,11 @@
     "group": "Периферия",
     "price": 10599,
     "popular": 4,
-    "name": "Механическая клавиатура 60% с RGB",
     "image": "images/keyboard.jpg",
     "description": "Компактная клавиатура с яркой подсветкой и быстрыми переключателями.",
     "badge": "Новинка",
-    "available": true
+    "title": "Механическая клавиатура 60% с RGB",
+    "isAvailable": true
   },
   {
     "id": "mouse",
@@ -29,11 +29,11 @@
     "group": "Периферия",
     "price": 9990,
     "popular": 5,
-    "name": "Беспроводная игровая мышь",
     "image": "images/mouse.jpg",
     "description": "Лёгкая мышь с сотовым корпусом и точным сенсором.",
     "badge": "Скидка",
-    "available": true
+    "title": "Беспроводная игровая мышь",
+    "isAvailable": true
   },
   {
     "id": "microphone",
@@ -41,11 +41,11 @@
     "group": "Аудио",
     "price": 12990,
     "popular": 2,
-    "name": "USB-микрофон Blue Yeti",
     "image": "images/microphone.jpg",
     "description": "Микрофон для стримов, подкастов и звонков. Подключается по USB.",
     "badge": "",
-    "available": true
+    "title": "USB-микрофон Blue Yeti",
+    "isAvailable": true
   },
   {
     "id": "monitor",
@@ -53,11 +53,11 @@
     "group": "Видео",
     "price": 32990,
     "popular": 3,
-    "name": "Игровой монитор ASUS ROG",
     "image": "images/monitor.jpg",
     "description": "Монитор с высокой частотой обновления для динамичных игр.",
     "badge": "Хит",
-    "available": true
+    "title": "Игровой монитор ASUS ROG",
+    "isAvailable": true
   },
   {
     "id": "webcam",
@@ -65,10 +65,34 @@
     "group": "Видео",
     "price": 7490,
     "popular": 1,
-    "name": "Веб-камера Logitech 4K",
     "image": "images/webcam.jpeg",
     "description": "Камера с разрешением 4K для стримов и видеозвонков.",
     "badge": "",
-    "available": true
+    "title": "Веб-камера Logitech 4K",
+    "isAvailable": true
+  },
+  {
+    "id": "xbox-controller",
+    "category": "periphery",
+    "group": "Периферия",
+    "price": 4490,
+    "popular": 0,
+    "image": "images/xbox-controller.jpg",
+    "description": "Беспроводной контроллер для Xbox 360 с двумя стиками и виброоткликом.",
+    "badge": "Новинка",
+    "title": "Беспроводной геймпад Xbox 360",
+    "isAvailable": true
+  },
+  {
+    "id": "usb-hub",
+    "category": "periphery",
+    "group": "Периферия",
+    "price": 1990,
+    "popular": 0,
+    "image": "images/usb-hub.jpg",
+    "description": "Четыре USB-порта для клавиатуры, мыши и других аксессуаров.",
+    "badge": "Новинка",
+    "title": "USB-концентратор Gembird на 4 порта",
+    "isAvailable": true
   }
 ]

@@ -72,67 +72,87 @@
         <div class="col-12 filter-dock">
           <form class="box h-auto filter filter-toolbar" id="filter">
             <h2 class="h5 mb-3">Фильтр</h2>
-<div>            <label for="search" class="form-label">Поиск</label>
-            <div class="input-group mb-3">
-              <span class="input-group-text"><i class="bi bi-search"></i></span>
-              <input type="search" class="form-control" id="search" name="search" placeholder="Название">
+            <div>
+              <label for="search" class="form-label">Поиск</label>
+              <div class="input-group mb-3">
+                <span class="input-group-text"><i class="bi bi-search"></i></span>
+                <input type="search" class="form-control" id="search" name="search" placeholder="Название">
+              </div>
             </div>
-</div><div>            <label for="price" class="form-label">Цена до: <strong id="price-value"></strong></label>
-            <input type="range" class="form-range mb-3" id="price" name="price" min="5000" max="55000" step="1000" value="55000">
-</div><div>            <label for="sort" class="form-label">Сортировка</label>
-            <select class="form-select mb-3" id="sort" name="sort">
-              <option value="popular">Сначала популярные</option>
-              <option value="name">По названию</option><option value="cheap">Сначала дешевле</option>
-              <option value="expensive">Сначала дороже</option>
-            </select>
-</div><fieldset class="category-choices"><legend class="visually-hidden">Категория</legend>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="category" id="cat-all" value="all" checked>
-              <label class="form-check-label" for="cat-all">Все товары</label>
+            <div>
+              <label for="price" class="form-label">Цена до: <strong id="price-value"></strong></label>
+              <input type="range" class="form-range mb-3" id="price" name="price" min="1000" max="55000" step="1000" value="55000">
             </div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="category" id="cat-audio" value="audio">
-              <label class="form-check-label" for="cat-audio">Аудио</label>
+            <div>
+              <label for="sort" class="form-label">Сортировка</label>
+              <select class="form-select mb-3" id="sort" name="sort">
+                <option value="popular">Сначала популярные</option>
+                <option value="name">По названию</option>
+                <option value="cheap">Сначала дешевле</option>
+                <option value="expensive">Сначала дороже</option>
+              </select>
             </div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="category" id="cat-periphery" value="periphery">
-              <label class="form-check-label" for="cat-periphery">Периферия</label>
+            <fieldset class="category-choices">
+              <legend class="visually-hidden">Категория</legend>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="category" id="cat-all" value="all" checked>
+                <label class="form-check-label" for="cat-all">Все товары</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="category" id="cat-audio" value="audio">
+                <label class="form-check-label" for="cat-audio">Аудио</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="category" id="cat-periphery" value="periphery">
+                <label class="form-check-label" for="cat-periphery">Периферия</label>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="radio" name="category" id="cat-video" value="video">
+                <label class="form-check-label" for="cat-video">Видео</label>
+              </div>
+            </fieldset>
+            <div class="filter-actions">
+              <label class="d-block my-3"><input type="checkbox" id="only-favorites"> Только избранное</label>
+              <button type="reset" class="btn btn--outline btn-sm rounded-pill w-100">Сбросить</button>
             </div>
-            <div class="form-check mb-3">
-              <input class="form-check-input" type="radio" name="category" id="cat-video" value="video">
-              <label class="form-check-label" for="cat-video">Видео</label>
-            </div>
-</fieldset><div class="filter-actions">            <label class="d-block my-3"><input type="checkbox" id="only-favorites"> Только избранное</label>
-            <button type="reset" class="btn btn--outline btn-sm rounded-pill w-100">Сбросить</button>
-</div>          </form>
+          </form>
         </div>
 
         <!-- Товары -->
         <div class="col-12">
-          <details class="box h-auto mb-4"><summary>Расчёт скидки на мышь</summary><p class="product-output mb-0"></p></details><p class="text-body-secondary">Найдено товаров: <strong id="found">6</strong></p>
+          <details class="box h-auto mb-4">
+            <summary>Расчёт скидки на мышь</summary>
+            <p class="js-message text-body-secondary mt-2 mb-1"></p>
+            <p class="product-output mb-0"></p>
+          </details>
+          <p class="text-body-secondary" role="status">Найдено товаров: <strong id="found">0</strong></p>
           <div class="row g-4" id="product-list"></div>
-          <template id="card-template"><div class="col-12 col-md-6 col-xxl-4" data-category="audio" data-price="54990" data-popular="6" data-name="наушники beyerdynamic dt 1990 pro">
+          <template id="card-template"><div class="col-12 col-md-6 col-xxl-4">
             <div class="card product-card h-100">
               <div class="product-card__image-wrap">
-                <img class="product-card__image" src="images/headphones.jpg" alt="Наушники Beyerdynamic DT 1990 Pro">
-                <span class="badge badge--gold product-card__badge">Хит</span>
+                <img class="product-card__image" alt="" loading="lazy">
+                <span class="badge badge--gold product-card__badge"></span>
               </div>
               <div class="card-body">
-                <p class="product-card__category mb-1">Аудио</p>
-                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html">Наушники Beyerdynamic DT 1990 Pro</a></h3>
-                <p class="card-text text-body-secondary">Открытые студийные наушники с точным и детальным звуком.</p>
+                <p class="product-card__category mb-1"></p>
+                <h3 class="card-title h5"><a class="link-body-emphasis text-decoration-none" href="product.html"></a></h3>
+                <p class="card-text text-body-secondary"></p>
               </div>
               <div class="card-footer product-card__footer">
-                <span class="product-card__price">54 990 ₽</span>
+                <span class="product-card__price"></span>
                 <div class="d-flex gap-2">
-                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <!-- Быстрый просмотр: модальное окно заполняет modal.js -->
                   <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
-                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="headphones" data-name="Наушники Beyerdynamic DT 1990 Pro" data-price="54990" data-image="images/headphones.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart=""><i class="bi bi-bag-plus"></i> В корзину</button>
                 </div>
               </div>
             </div>
           </div></template>
-          <p class="d-none mt-3" id="filter-empty">Таких товаров нет. Попробуйте изменить фильтр.</p>
+          <div class="box h-auto d-none mt-3" id="filter-empty">
+            <h2 class="h5">Товары не найдены</h2>
+            <p class="text-body-secondary">Попробуйте другой запрос или сбросьте фильтры.</p>
+            <button form="filter" type="reset" class="btn btn--outline rounded-pill">Сбросить фильтры</button>
+          </div>
         </div>
       </div>
     </div>
@@ -209,11 +229,11 @@
   <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
 
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/cart.js"></script>
-  <script defer src="js/modal.js"></script>
+  <script defer src="js/data.js?v=4"></script>
+  <script defer src="js/cart.js?v=4"></script>
+  <script defer src="js/modal.js?v=4"></script>
   <script defer src="js/validation.js"></script>
-  <script defer src="js/catalog.js"></script>
+  <script defer src="js/catalog.js?v=4"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

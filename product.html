@@ -81,7 +81,7 @@
               <input type="number" class="form-control" id="qty" value="1" min="1" max="10" aria-label="Количество">
               <button class="btn btn--outline" type="button" data-step="1" data-target="qty" aria-label="Больше">+</button>
             </div>
-            <button class="btn btn--gold btn-lg rounded-pill" type="button" data-add-to-cart="headphones" data-name="Наушники Beyerdynamic DT 1990 Pro" data-price="54990" data-image="images/headphones.jpg" data-qty-input="qty"><i class="bi bi-bag-plus"></i> Добавить в корзину</button>
+            <button class="btn btn--gold btn-lg rounded-pill" type="button" data-add-to-cart="headphones" data-qty-input="qty"><i class="bi bi-bag-plus"></i> Добавить в корзину</button>
           </div>
           <p class="trust mb-0"><i class="bi bi-truck"></i> Доставка завтра <i class="bi bi-shield-check ms-2"></i> Гарантия 12 месяцев <i class="bi bi-arrow-counterclockwise ms-2"></i> Возврат 14 дней</p>
         </div>
@@ -150,9 +150,9 @@
               <div class="card-footer product-card__footer">
                 <span class="product-card__price">12 990 ₽</span>
                 <div class="d-flex gap-2">
-                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <!-- Быстрый просмотр: модальное окно заполняет modal.js -->
                   <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
-                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="microphone" data-name="USB-микрофон Blue Yeti" data-price="12990" data-image="images/microphone.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="microphone"><i class="bi bi-bag-plus"></i> В корзину</button>
                 </div>
               </div>
             </div>
@@ -171,9 +171,9 @@
               <div class="card-footer product-card__footer">
                 <span class="product-card__price">10 599 ₽</span>
                 <div class="d-flex gap-2">
-                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <!-- Быстрый просмотр: модальное окно заполняет modal.js -->
                   <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
-                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="keyboard" data-name="Механическая клавиатура 60% с RGB" data-price="10599" data-image="images/keyboard.jpg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="keyboard"><i class="bi bi-bag-plus"></i> В корзину</button>
                 </div>
               </div>
             </div>
@@ -191,9 +191,9 @@
               <div class="card-footer product-card__footer">
                 <span class="product-card__price">7 490 ₽</span>
                 <div class="d-flex gap-2">
-                  <!-- Быстрый просмотр: модальное окно заполняет main.js -->
+                  <!-- Быстрый просмотр: модальное окно заполняет modal.js -->
                   <button class="btn btn--outline btn-sm rounded-pill" type="button" data-bs-toggle="modal" data-bs-target="#productModal" aria-label="Быстрый просмотр"><i class="bi bi-eye"></i></button>
-                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="webcam" data-name="Веб-камера Logitech 4K" data-price="7490" data-image="images/webcam.jpeg"><i class="bi bi-bag-plus"></i> В корзину</button>
+                  <button class="btn btn--gold btn-sm rounded-pill" type="button" data-add-to-cart="webcam"><i class="bi bi-bag-plus"></i> В корзину</button>
                 </div>
               </div>
             </div>
@@ -272,11 +272,11 @@
   <button class="to-top" type="button" aria-label="Наверх"><i class="bi bi-arrow-up"></i></button>
 
   <script src="vendor/bootstrap.bundle.min.js"></script>
-  <script defer src="js/data.js"></script>
-  <script defer src="js/cart.js"></script>
-  <script defer src="js/modal.js"></script>
+  <script defer src="js/data.js?v=4"></script>
+  <script defer src="js/cart.js?v=4"></script>
+  <script defer src="js/modal.js?v=4"></script>
   <script defer src="js/validation.js"></script>
-  <script defer src="js/catalog.js"></script>
+  <script defer src="js/catalog.js?v=4"></script>
   <script defer src="js/main.js"></script>
 </body>
 </html>

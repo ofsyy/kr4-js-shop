@@ -11,12 +11,13 @@ function formatPrice(number) {
 }
 
 // ---------- Корзина: чтение и сохранение ----------
-// Корзина — массив объектов { id, name, price, image, qty }
+// Сохраняем ID и количество, остальные данные читаем из каталога.
 function getCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY)) || [];
+    if (!Array.isArray(saved)) return [];
     return saved.flatMap(item => {
-      const product = products.find(p => p.id === item.id);
+      const product = products.find(p => p.id === item?.id);
       return product && Number.isSafeInteger(item.qty) && item.qty > 0 ? [{ ...product, qty: item.qty }] : [];
     });
   } catch (error) {
@@ -26,7 +27,7 @@ function getCart() {
 
 function saveCart(cart) {
   try {
-    localStorage.setItem(CART_KEY, JSON.stringify(cart));
+    localStorage.setItem(CART_KEY, JSON.stringify(cart.map(({ id, qty }) => ({ id, qty }))));
   } catch (error) {
     // хранилище недоступно — просто не сохраняем
   }
@@ -54,11 +55,11 @@ function addToCart(product, qty) {
   if (item) {
     item.qty += qty; // товар уже есть — увеличиваем количество
   } else {
-    cart.push({ id: product.id, name: product.name, price: product.price, image: product.image, qty: qty });
+    cart.push({ id: product.id, qty });
   }
 
   saveCart(cart);
-  showToast(product.name + ' — в корзине');
+  showToast(product.title + ' — в корзине');
 }
 
 function changeQty(id, delta) {
@@ -89,19 +90,17 @@ function showToast(text) {
 
 // ---------- Клики по кнопкам (делегирование событий) ----------
 // Один обработчик на весь документ ловит клики по всем кнопкам,
-// даже по тем, которые main.js создаёт позже (товары в корзине)
+// даже по тем, которые JavaScript создаёт позже (товары в корзине)
 document.addEventListener('click', function (event) {
-  // «В корзину»: данные товара лежат в data-атрибутах кнопки
+  // Кнопка передаёт только ID. Цену и название берём из каталога.
   const addButton = event.target.closest('[data-add-to-cart]');
   if (addButton) {
+    const product = products.find(item => item.id === addButton.dataset.addToCart);
+    if (!product?.isAvailable) return;
+
     const qtyInput = document.getElementById(addButton.dataset.qtyInput || '');
-    const qty = qtyInput ? Math.max(1, Number(qtyInput.value) || 1) : 1;
-    addToCart({
-      id: addButton.dataset.addToCart,
-      name: addButton.dataset.name,
-      price: Number(addButton.dataset.price),
-      image: addButton.dataset.image
-    }, qty);
+    const qty = qtyInput ? Math.min(10, Math.max(1, Math.floor(Number(qtyInput.value)) || 1)) : 1;
+    addToCart(product, qty);
     return;
   }
 
@@ -132,33 +131,67 @@ document.addEventListener('click', function (event) {
 const cartList = document.getElementById('cart-list');
 const deliverySelect = document.getElementById('delivery');
 
+function quantityButton(item, delta) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'btn btn--outline';
+  button.dataset.change = delta;
+  button.dataset.id = item.id;
+  button.setAttribute('aria-label', delta < 0 ? 'Меньше' : 'Больше');
+  button.textContent = delta < 0 ? '−' : '+';
+  return button;
+}
+
 // Рисуем список товаров из корзины
 function renderCart() {
   if (!cartList) return; // список есть только на странице корзины
 
   const cart = getCart();
-  cartList.innerHTML = '';
+  cartList.replaceChildren();
 
-  cart.forEach(function (item) {
+  for (const item of cart) {
     const row = document.createElement('div');
     row.className = 'cart-item';
-    row.innerHTML = `
-      <img class="cart-item__image" src="${item.image}" alt="${item.name}">
-      <div class="cart-item__info">
-        <div class="cart-item__name">${item.name}</div>
-        <div class="cart-item__price">${formatPrice(item.price)} за шт.</div>
-      </div>
-      <div class="input-group input-group-sm qty">
-        <button class="btn btn--outline" type="button" data-change="-1" data-id="${item.id}" aria-label="Меньше">−</button>
-        <span class="form-control">${item.qty}</span>
-        <button class="btn btn--outline" type="button" data-change="1" data-id="${item.id}" aria-label="Больше">+</button>
-      </div>
-      <div class="cart-item__sum">${formatPrice(item.price * item.qty)}</div>
-      <button class="btn btn--outline btn-sm rounded-circle" type="button" data-remove="${item.id}" aria-label="Удалить">
-        <i class="bi bi-x-lg"></i>
-      </button>`;
-    cartList.appendChild(row);
-  });
+
+    const image = document.createElement('img');
+    image.className = 'cart-item__image';
+    image.src = item.image;
+    image.alt = item.title;
+
+    const info = document.createElement('div');
+    info.className = 'cart-item__info';
+    const title = document.createElement('div');
+    title.className = 'cart-item__name';
+    title.textContent = item.title;
+    const price = document.createElement('div');
+    price.className = 'cart-item__price';
+    price.textContent = formatPrice(item.price) + ' за шт.';
+    info.append(title, price);
+
+    const controls = document.createElement('div');
+    controls.className = 'input-group input-group-sm qty';
+    const quantity = document.createElement('span');
+    quantity.className = 'form-control';
+    quantity.textContent = item.qty;
+    controls.append(quantityButton(item, -1), quantity, quantityButton(item, 1));
+
+    const sum = document.createElement('div');
+    sum.className = 'cart-item__sum';
+    sum.textContent = formatPrice(item.price * item.qty);
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'btn btn--outline btn-sm rounded-circle';
+    remove.dataset.remove = item.id;
+    remove.setAttribute('aria-label', 'Удалить ' + item.title);
+    const icon = document.createElement('i');
+    icon.className = 'bi bi-x-lg';
+    icon.setAttribute('aria-hidden', 'true');
+    remove.append(icon);
+
+    row.append(image, info, controls, sum, remove);
+    cartList.append(row);
+  }
 
   document.getElementById('cart-empty').classList.toggle('d-none', cart.length > 0);
   updateSummary();
